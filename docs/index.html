@@ -21,7 +21,7 @@
   <header class="site-header">
     <nav class="nav shell" aria-label="Main navigation">
       <a class="wordmark" href="#" aria-label="StableBridge home"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 19V5h8v14M22 19V5h8v14M10 12h12M16 7v10"/></svg>StableBridge<span class="wordmark-detail"> / stereo</span></a>
-      <div class="nav-links"><a href="#method">Method</a><a href="#results">Results</a><a href="#resources">Resources</a><a class="nav-paper" href="paper.pdf">Paper <span aria-hidden="true">↗</span></a></div>
+      <div class="nav-links"><a href="#method">Method</a><a href="#results">Results</a><a href="#practical">Use & resources</a><a class="nav-paper" href="paper.pdf">Paper</a></div>
     </nav>
   </header>
   <main id="main">
@@ -42,7 +42,27 @@
         <div class="hero-overlay"><p>Choose when to preprocess.<br><strong>Keep the matcher frozen.</strong></p><div class="treatment-tags" aria-label="Three available treatments"><span>Unchanged</span><span>Denoise</span><span>Sharpen</span></div></div>
         <figcaption>SPRING · SCENE 0022 <span>Observed left view</span></figcaption>
       </figure>
-      <div class="hero-summary"><p>A small input selector balances predicted benefit and harm before stereo matching. When a treatment is not accepted, the original stereo pair passes through unchanged.</p><a class="text-link" href="#example">Explore the example <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-summary"><p>A small input selector balances predicted benefit and harm before stereo matching. When a treatment is not accepted, the original stereo pair passes through unchanged.</p><a class="text-link" href="#example">Explore the example </a></div>
+    </section>
+
+    <section class="task-section section shell" id="task" aria-labelledby="task-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">INPUT & OUTPUT</p><h2 id="task-title">Two views in.<br>Dense disparity out.</h2></div>
+        <p>Stereo matching estimates the horizontal pixel displacement between corresponding points in a rectified left/right image pair. This disparity can then be used to recover depth.</p>
+      </div>
+      <div class="io-grid">
+        <figure><figcaption><strong>Left image</strong><span>RGB input</span></figcaption><a href="assets/pipeline-left.webp" aria-label="Open full left input image"><img src="assets/pipeline-left.webp" width="1280" height="720" alt="Full left view of clean Spring test scene 0003, frame 0001" loading="lazy"></a></figure>
+        <figure><figcaption><strong>Right image</strong><span>RGB input</span></figcaption><a href="assets/pipeline-right.webp" aria-label="Open full right input image"><img src="assets/pipeline-right.webp" width="1280" height="720" alt="Aligned right view of the same Spring test stereo pair" loading="lazy"></a></figure>
+        <figure class="io-output"><figcaption><strong>Predicted disparity</strong><span>Left reference</span></figcaption><a href="assets/pipeline-disparity.webp" aria-label="Open predicted left disparity"><img src="assets/pipeline-disparity.webp" width="1280" height="720" alt="Saved frozen-CroCo left-reference disparity for scene 0003, frame 0001, color-coded from 9 to 22 pixels" loading="lazy"></a><div class="disparity-legend"><span>9 px</span><span class="disparity-gradient" aria-hidden="true"></span><span>22 px</span></div></figure>
+      </div>
+      <p class="caption">Saved frozen-CroCo <strong>unchanged-input</strong> example on clean Spring test scene 0003, frame 0001. The source prediction is 1920 × 1080; images are resized for display. Disparity colors span 9–22 px with no values clipped. This sample illustrates the matcher’s output, not a new evaluation of the selector. <a href="assets/pipeline-disparity-scale.svg">Color scale</a> · <a href="assets/visual-provenance.json">Asset provenance</a>.</p>
+      <div class="pipeline-flow" aria-label="Full StableBridge inference pipeline">
+        <div><h3>Inspect five crops</h3><p>Center and four quadrants each select unchanged, denoise, or sharpen.</p></div>
+        <div><h3>Choose one treatment</h3><p>At least three matching crop votes apply that treatment to both full views.</p></div>
+        <div><h3>Run frozen CroCo</h3><p>Overlapping windows are inferred and merged at full image resolution.</p></div>
+        <div><h3>Write disparity maps</h3><p>Full 1080 × 1920 output for each reference view, left and right.</p></div>
+      </div>
+      <p class="small-note">The five selector crops make the treatment decision. Final disparity is produced by CroCo’s separate tiled inference and merging pipeline.</p>
     </section>
 
     <section class="example-section section" id="example" aria-labelledby="example-title">
@@ -64,20 +84,109 @@
       <div class="method-steps"><article><span class="step-label">EARLY FEATURES · BLOCK 1</span><h3>Propose a treatment</h3><p>A conservative gain score chooses mild denoising or sharpening, and an early head estimates the proposal’s benefit.</p></article><article><span class="step-label">DEEPER FEATURES · BLOCK 8</span><h3>Check for harm</h3><p>A deeper head estimates harm. Accept the proposal only when the benefit score minus the harm score reaches a fixed margin.</p></article><article><span class="step-label">FIVE CROP DECISIONS</span><h3>Agree across the pair</h3><p>Apply a treatment to both full-resolution views when at least three of five crops select it. Otherwise, keep the pair unchanged.</p></article></div>
       <figure class="method-figure"><a href="figures/overview.png" aria-label="Open the full method diagram"><img src="figures/overview.png" width="1930" height="865" alt="StableBridge architecture: three treatments share a frozen CroCo encoder; block 1 proposes a treatment and benefit, block 8 estimates harm, and five crops vote before full-resolution stereo inference" loading="lazy"></a><figcaption>The selector inspects three candidates: unchanged, mild denoising, and mild sharpening. Both views receive the same treatment parameters, preserving image geometry.</figcaption></figure>
       <div class="rule-strip"><p class="rule-label">THE ACCEPTANCE RULE</p><p class="rule-equation">benefit − harm <span>≥</span> τ</p><p>Accept the proposed treatment.<br>Otherwise, retain the original pair.</p></div>
+      <div class="method-training-copy"><h3>What is learned, and what stays frozen?</h3><p>Only the prediction heads are trained: two encoder depths and three seeds give six deployment heads. CroCo and the shared fixed feature extractor stay frozen. Targets come from each treatment’s measured change in disparity error during offline training; ground-truth disparity is not an input at inference.</p><p>All three candidates continue through block 8. Block 1 proposes a treatment and is not an early exit. The deployment margin is fixed at τ ≈ 0.700 after threshold calibration.</p></div>
     </section>
 
     <section class="results-section section" id="results" aria-labelledby="results-title">
       <div class="shell">
         <div class="section-heading"><div><p class="eyebrow">THE RESULTS</p><h2 id="results-title">Less error on corrupted inputs.<br>Clean accuracy preserved.</h2></div><p>Six-fold scene-held-out evaluation on Spring, with synthesized corruptions. Models and thresholds are fitted without the held-out scenes.</p></div>
         <div class="result-highlights"><article><p class="result-number">5.08<span>%</span></p><h3>Lower corrupted-crop error</h3><p>2.724 → 2.586 px Abs</p><span>95% scene-bootstrap range: 3.60–6.57%</span></article><article><p class="result-number">0.684<span>px</span></p><h3>Clean-crop error unchanged</h3><p>0.684 → 0.684 px Abs</p><span>Observed in this local evaluation</span></article><article><p class="result-number">4.55<span>pp</span></p><h3>Lower harm rate</h3><p>26.59% → 22.04%</p><span>Among changed corrupted crops,<br>at matched total modification counts</span></article></div>
-        <div class="results-detail"><div><h3>A selector evaluated on unseen scenes</h3><p>The local set contains 144 stereo pairs from 36 scenes, evaluated clean and under 20 corruption types at three severity levels. The six outer folds hold out scenes from both head fitting and threshold selection.</p><p class="small-note">Scene-bootstrap intervals keep fitted models, thresholds, and decisions fixed. They measure sensitivity to scene composition and exclude retraining variation.</p></div><div class="table-wrap"><table><caption>Scene-held-out center-crop results · Abs ↓</caption><thead><tr><th scope="col">Input</th><th scope="col">Frozen CroCo</th><th scope="col">StableBridge</th></tr></thead><tbody><tr><th scope="row">Clean</th><td>0.684 px</td><td>0.684 px</td></tr><tr><th scope="row">Corrupted</th><td>2.724 px</td><td class="best">2.586 px</td></tr></tbody></table><p class="small-note">144 clean crops and 8,640 corrupted crops; equal weight per crop.</p></div></div>
+        <div class="evaluation-protocol"><h3>A selector evaluated on unseen scenes</h3><p>The local set contains 144 stereo pairs from 36 scenes, evaluated clean and under 20 corruption types at three severity levels: 144 clean crops and 8,640 corrupted crops, weighted equally. The six outer folds hold out scenes from both head fitting and threshold selection.</p><p class="small-note">Scene-bootstrap intervals keep fitted models, thresholds, and decisions fixed. They measure sensitivity to scene composition and exclude retraining variation.</p></div>
+        <div class="tradeoff-block" id="tradeoff">
+          <div class="subsection-heading"><h3>Why add a harm check?</h3><p>The benefit-only rule has slightly lower corrupted error in this evaluation. StableBridge preserves clean accuracy and reduces harmful modifications.</p></div>
+          <p class="table-scroll-hint">Scroll the table horizontally to compare all four columns.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Benefit-only and StableBridge comparison"><table class="tradeoff-table"><caption>Six-fold scene-held-out crops · lower error and harm are better</caption><thead><tr><th scope="col">Rule</th><th scope="col">Corrupted Abs</th><th scope="col">Clean error change</th><th scope="col">Harm rate</th></tr></thead><tbody>
+            <tr><th scope="row">Unchanged CroCo</th><td>2.724 px</td><td>0.00%</td><td>—</td></tr>
+            <tr><th scope="row">Benefit only</th><td>2.581 px</td><td>+0.38%</td><td>26.59%</td></tr>
+            <tr class="selected-row"><th scope="row">StableBridge <span>benefit − harm</span></th><td>2.586 px</td><td>0.00%</td><td>22.04%</td></tr>
+          </tbody></table></div>
+          <p class="small-note">The two selectors share the block-1 proposal and match total modifications over clean and corrupted examples in each fold. Clean error change is relative to unchanged CroCo; positive means worse. Harm is an Abs increase above 0.001 px among changed corrupted crops. Both rules use heads trained with the harm objective, isolating the decision-time use of the harm score.</p>
+          <p class="tradeoff-conclusion">The harm rate falls by <strong>4.55 percentage points</strong> (95% scene-bootstrap range: 2.67–6.39). The comparison does not establish an overall-gain advantage for the harm check.</p>
+        </div>
         <details class="evaluation-details"><summary>What the harm comparison and official score tell us</summary><div><p><strong>Harm check.</strong> Compared with benefit-only selection at matched total modification counts over clean and corrupted examples, the harm check reduces the fraction of changed corrupted crops whose Abs worsens by more than 0.001 px. Its 4.55 percentage-point reduction has a 95% scene-bootstrap range of 2.67–6.39 points. It does not clearly improve overall gain under scene resampling.</p><p><strong>Official system.</strong> The submitted full-resolution system obtains an RbS score of <strong>0.1456</strong>. A matched CroCo-only official submission was not completed, so this is an end-to-end score rather than a measurement of the selector’s incremental effect.</p><p><strong>Scope.</strong> Results cover one matcher and dataset. Most gain in the five-crop diagnostic comes from noise corruptions, and a treatment can help the center while hurting other regions. Scene-held-out testing does not independently evaluate architecture selection.</p></div></details>
       </div>
     </section>
 
+    <section class="section shell conditions-section" id="conditions" aria-labelledby="conditions-title">
+      <div class="section-heading"><div><p class="eyebrow">WHERE IT HELPS</p><h2 id="conditions-title">Gains vary across corruptions.</h2></div><p>The strongest gains are on Gaussian, impulse, and shot noise. Blur and weather see smaller changes, and some conditions regress.</p></div>
+      <div class="protocol-note"><strong>Five-crop diagnostic · severity 2</strong><p>One voted treatment is applied to each complete pair, then CroCo infers and scores five crops separately. These results use the same 144 pairs at the middle severity; they are separate from the six-fold center-crop headline and the official complete-map benchmark.</p></div>
+      <figure class="condition-chart"><picture><source media="(max-width: 700px)" srcset="assets/condition-gains-mobile.svg"><img src="assets/condition-gains.svg" width="1080" height="680" alt="Relative error reduction across 20 corruptions: impulse noise +27.303%, shot noise +17.960%, Gaussian noise +17.809%; JPEG +2.496%; most other conditions near zero, with speckle noise −0.462%. All values are available in the data table below." loading="lazy"></picture><figcaption>Positive values mean lower ground-truth Abs than unchanged CroCo; negative values mean higher error. All bars share a linear scale. Source: the paper’s appendix table of results by corruption type. <a href="assets/condition-gains.svg">Download SVG</a> · <a href="assets/condition-gains.json">Data and protocol</a>.</figcaption></figure>
+      <details class="evaluation-details condition-data" id="condition-data"><summary>All 20 corruption results and diagnostic scope</summary><div><p>The crops cover 55.65% of the image; overlapping pixels are counted separately. “Center” selects and scores the center crop. “Pair vote” selects one treatment for the pair, then scores all five crops. Values below are relative Abs reductions (%).</p><div class="table-wrap"><table><caption>Middle severity · positive means lower error</caption><thead><tr><th scope="col">Corruption</th><th scope="col">Center</th><th scope="col">Pair vote</th></tr></thead><tbody id="condition-table-body">
+        <tr><th scope="row">Gaussian noise</th><td>+20.011%</td><td>+17.809%</td></tr>
+        <tr><th scope="row">Impulse noise</th><td>+25.665%</td><td>+27.303%</td></tr>
+        <tr><th scope="row">Speckle noise</th><td>+20.875%</td><td>-0.462%</td></tr>
+        <tr><th scope="row">Shot noise</th><td>+25.514%</td><td>+17.960%</td></tr>
+        <tr><th scope="row">Defocus blur</th><td>+0.591%</td><td>+0.162%</td></tr>
+        <tr><th scope="row">Gaussian blur</th><td>+0.421%</td><td>+0.257%</td></tr>
+        <tr><th scope="row">Glass blur</th><td>+0.067%</td><td>-0.007%</td></tr>
+        <tr><th scope="row">Motion blur</th><td>+0.044%</td><td>-0.018%</td></tr>
+        <tr><th scope="row">Brightness</th><td>-0.011%</td><td>0.000%</td></tr>
+        <tr><th scope="row">Contrast</th><td>0.000%</td><td>0.000%</td></tr>
+        <tr><th scope="row">Saturation</th><td>0.000%</td><td>0.000%</td></tr>
+        <tr><th scope="row">Zoom blur</th><td>+0.066%</td><td>+0.005%</td></tr>
+        <tr><th scope="row">Pixelation</th><td>+3.650%</td><td>+1.534%</td></tr>
+        <tr><th scope="row">JPEG</th><td>+1.967%</td><td>+2.496%</td></tr>
+        <tr><th scope="row">Elastic transform</th><td>0.000%</td><td>0.000%</td></tr>
+        <tr><th scope="row">Fog</th><td>0.000%</td><td>0.000%</td></tr>
+        <tr><th scope="row">Spatter</th><td>+1.131%</td><td>+1.526%</td></tr>
+        <tr><th scope="row">Frost</th><td>+7.409%</td><td>+0.830%</td></tr>
+        <tr><th scope="row">Snow</th><td>+2.720%</td><td>-0.012%</td></tr>
+        <tr><th scope="row">Rain</th><td>-0.376%</td><td>-0.084%</td></tr>
+      </tbody></table></div><p>Across these rounded, equally weighted type-level gains, the four noise types account for approximately 90.3% of net gain; the other 16 types average +0.418%. This summary includes negative gains and differs from pooling errors over all crops.</p></div></details>
+      <article class="failure-case" aria-labelledby="failure-title"><div><p class="eyebrow">A SPATIAL FAILURE</p><h3 id="failure-title">Helping the center can hurt the rest.</h3><p>For speckle noise, the five-crop vote selects denoising on 132 of 144 pairs. With that treatment applied to the full pair, the center improves while the four quadrants worsen.</p><p>This is an aggregate diagnosis over the saved speckle outputs, measured before full-map stitching. It shows that a crop-level decision need not transfer across image regions.</p></div><dl class="failure-numbers"><div><dt>Center crop</dt><dd class="helpful">18.16% <span>lower error</span></dd></div><div><dt>Four quadrants</dt><dd>2.64% <span>higher error</span></dd></div><div><dt>All five crops</dt><dd>0.462% <span>higher error</span></dd></div></dl></article>
+    </section>
+
     <section class="section shell abstract-section" aria-labelledby="abstract-title"><p class="eyebrow">IN THE PAPER</p><h2 id="abstract-title">Abstract</h2><p>Simple preprocessing can improve stereo matching under image corruption, but a treatment that helps one pair may harm another. We present StableBridge, an input selector for a frozen CroCo-Stereo matcher. Early encoder features propose denoising or sharpening and estimate its benefit; deeper features estimate its harm. StableBridge applies the proposal only when the benefit score exceeds the harm score by a fixed margin and otherwise leaves the pair unchanged. In scene-held-out cross-validation on Spring with synthesized corruptions, it reduces corrupted-crop mean absolute disparity error (Abs) by 5.08% without changing clean-crop error. At matched total modification counts over clean and corrupted examples, the harm check lowers the fraction of changed corrupted crops that worsen by 4.55 percentage points, although it does not clearly improve overall gain under scene resampling. The official system obtains RbS 0.1456; without a matched CroCo-only submission, this is an end-to-end result rather than an estimate of the selector’s incremental effect.</p></section>
 
-    <section class="section resources-section" id="resources" aria-labelledby="resources-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">EXPLORE & REPRODUCE</p><h2 id="resources-title">Everything to get started.</h2></div><p>Read the paper, inspect the selector, or reproduce the supplied scene-held-out evaluation.</p></div><div class="resource-links"><a href="paper.pdf"><span class="resource-type">PDF</span><div><h3>Paper</h3><p>Method, experiments, and appendix</p></div><span class="resource-icon" aria-hidden="true">↗</span></a><a href="https://github.com/cactus8603/stablebridge-stereo"><span class="resource-type">CODE</span><div><h3>GitHub repository</h3><p>Training, inference, and evaluation</p></div><span class="resource-icon" aria-hidden="true">↗</span></a><a href="https://drive.google.com/file/d/1XDp8a5N77kJrabzSdFfXm33w1WJyCLFK/view"><span class="resource-type">MODEL</span><div><h3>Pretrained weights</h3><p>CroCo, fixed evidence module, and selector heads</p></div><span class="resource-icon" aria-hidden="true">↗</span></a></div><div class="reproduce-note"><span>REPRODUCE THE EVALUATION</span><code>python evaluate.py --output runs/evaluation.json</code><p>Uses supplied held-out predictions on CPU. See the <a href="https://github.com/cactus8603/stablebridge-stereo#installation">installation instructions</a> first.</p></div></div></section>
+<section class="section shell practical-section" id="practical" aria-labelledby="practical-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">USING STABLEBRIDGE</p><h2 id="practical-title">Run a pair. Know the cost.</h2></div>
+    <p>Run the released model on Spring images, or recompute the published crop metrics from supplied predictions.</p>
+  </div>
+  <div class="results-detail practical-grid">
+    <div>
+      <h3>Run inference on one clean pair</h3>
+      <p>Complete the <a href="https://github.com/cactus8603/stablebridge-stereo#installation">installation</a>, extract the <a href="https://drive.google.com/file/d/1XDp8a5N77kJrabzSdFfXm33w1WJyCLFK/view">released weights</a> into <code>weights/</code>, and obtain the <a href="https://github.com/cactus8603/stablebridge-stereo#data">Spring test images</a>. From the repository root, set <code>SPRING_TEST</code> to the extracted test directory, then run:</p>
+      <pre tabindex="0" aria-label="Run StableBridge on one clean Spring stereo pair"><code>source .venv/bin/activate
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+export SPRING_TEST=/data/stereo/datasets/spring/extracted/spring/test
+
+python predict.py --mode clean --limit-pairs 1 \
+  --batch-pairs 1 --output-root runs/preview \
+  --clean-test-root "$SPRING_TEST"</code></pre>
+      <p>The command reads the first 1080 × 1920 RGB stereo pair in the Spring test layout and writes two full-resolution <code>.dsp5</code> files under <code>runs/preview/clean/test/</code>, one per reference view. Each is HDF5 with float32 <code>/disparity</code> of shape <code>(1080,1920,1)</code>.</p>
+      <p class="small-note">Requires a CUDA GPU with BF16 support. The clean-only example needs no RobustSpring images. The released runner checks that clean pairs retain the unchanged treatment.</p>
+      <details class="evaluation-details">
+        <summary>Evaluate the supplied crop predictions on CPU</summary>
+        <div>
+          <pre tabindex="0" aria-label="Recompute the published crop evaluation from cached predictions"><code>python evaluate.py --output runs/evaluation.json</code></pre>
+          <p>After installation, this reads the bundled features, targets, and scene-held-out decisions. It recomputes crop metrics and scene-bootstrap ranges without running CroCo or loading raw images.</p>
+        </div>
+      </details>
+    </div>
+    <div>
+      <h3>Inference time and memory</h3>
+      <p>The paper measured the following <strong>BF16 audit</strong> on an RTX 3090. Values are medians per complete stereo pair.</p>
+      <p class="table-scroll-hint">Scroll the table horizontally to see every column.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="BF16 inference timing and memory">
+        <table>
+          <caption>BF16 timing audit · RTX 3090</caption>
+          <thead><tr><th scope="col">Component</th><th scope="col">Time / pair</th><th scope="col">Peak allocated</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Five-crop selector</th><td>1.219 s</td><td>2.590 GiB</td></tr>
+            <tr><th scope="row">Frozen CroCo</th><td>89.293 s</td><td>2.115 GiB</td></tr>
+            <tr><th scope="row">Selector + CroCo</th><td>90.584 s</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">Batch size 1, overlap 0.9, one warm-up pair, and eight measured clean pairs; image decoding excluded. Memory peaks were measured separately and are not a combined peak. PyTorch measurements exclude CUDA context memory and other processes.</p>
+      <p><strong>The released inference command uses FP32 CroCo and BF16 selector features.</strong> Its precision differs from this timing audit.</p>
+      <details class="evaluation-details compute-details"><summary>Released FP32 measurement and training costs</summary><div><p>On a shared RTX 3090, the FP32 CroCo forward for a batch of four 1080 × 1920 pairs (eight reference-view disparity maps) took <strong>410.41 s</strong> and used <strong>6.821 GiB</strong> peak allocated memory. This excludes decoding and selector routing; it is a batch measurement, not the BF16 per-pair audit above.</p><p>Fitting the six deployment heads on cached features took 152.17 s. This excludes data preparation: the reference run used four GPUs for 69 min to generate five-treatment targets, followed by 30 min for feature extraction. Full nested fitting of 216 heads took 43.49 min on one GPU.</p><p>See <a href="https://github.com/cactus8603/stablebridge-stereo/blob/main/COMPUTE.md">compute details</a> for measurement conditions and CPU/storage planning.</p></div></details>
+    </div>
+  </div>
+</section>
+
+    <section class="section resources-section" id="resources" aria-labelledby="resources-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">EXPLORE & REPRODUCE</p><h2 id="resources-title">Everything to get started.</h2></div><p>Read the paper, inspect the selector, or reproduce the supplied scene-held-out evaluation.</p></div><div class="resource-links"><a href="paper.pdf"><span class="resource-type">PDF</span><div><h3>Paper</h3><p>Method, experiments, and appendix</p></div></a><a href="https://github.com/cactus8603/stablebridge-stereo"><span class="resource-type">CODE</span><div><h3>GitHub repository</h3><p>Training, inference, and evaluation</p></div></a><a href="https://drive.google.com/file/d/1XDp8a5N77kJrabzSdFfXm33w1WJyCLFK/view"><span class="resource-type">MODEL</span><div><h3>Pretrained weights</h3><p>CroCo, fixed evidence module, and selector heads</p></div></a></div></div></section>
 
     <section class="section shell citation-section" aria-labelledby="citation-title"><div class="citation-heading"><div><p class="eyebrow">REFERENCE</p><h2 id="citation-title">Citation</h2></div><button class="copy-button" type="button" id="copy-citation">Copy BibTeX</button></div><pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@misc{liu2026crocostablebridge,
   title={CroCo-StableBridge: Risk-Aware Input Routing for a Frozen Stereo Matcher},

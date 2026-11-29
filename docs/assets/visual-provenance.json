@@ -1,0 +1,58 @@
+{
+  "pipeline_example": {
+    "dataset": "Spring",
+    "split": "test",
+    "scene": "0003",
+    "frame": "0001",
+    "condition": "clean",
+    "input_treatment": "unchanged (identity)",
+    "model": "released frozen CroCo-Stereo",
+    "claim_boundary": "Saved frozen-CroCo identity-path output; not a new StableBridge selector evaluation or evidence of its selection on this sample.",
+    "left": {
+      "asset": "pipeline-left.webp",
+      "source": "Spring/test/0003/frame_left/frame_left_0001.png",
+      "sha256": "639ddc045ffbf355c1f8000175a2d3a03251dadc2fb1815641ff1f04a3febccf"
+    },
+    "right": {
+      "asset": "pipeline-right.webp",
+      "source": "Spring/test/0003/frame_right/frame_right_0001.png",
+      "sha256": "ce209efd516eeaee169d48e8bc0ef77df7d251b8ba4fb02a7c6b80775cd3fa27"
+    },
+    "disparity": {
+      "asset": "pipeline-disparity.webp",
+      "source": "stereo-track/revision/results/official-croco-baseline-smoke/clean/test/0003/disp1_left/disp1_left_0001.dsp5",
+      "sha256": "b48965aa136221989561e39dd35be97b06546ccbd37ac6dfa1f0407d90e556ed",
+      "dataset": "/disparity",
+      "reference": "left",
+      "source_shape": [
+        1080,
+        1920,
+        1
+      ],
+      "dtype": "float32",
+      "unit": "pixels",
+      "actual_min": 9.131086349487305,
+      "actual_max": 21.392559051513672,
+      "finite_values": 2073600,
+      "invalid_values": 0,
+      "colormap": "turbo",
+      "display_scale_min": 9.0,
+      "display_scale_max": 22.0,
+      "clipped_valid_values": 0
+    },
+    "display": {
+      "dimensions": [
+        1280,
+        720
+      ],
+      "composition": "entire source frame",
+      "resampling": "Lanczos",
+      "rgb_encoding": "WebP quality 90",
+      "disparity_encoding": "lossless WebP after RGB color mapping and display resizing"
+    },
+    "run_record": "stereo-track/revision/results/official-croco-baseline-smoke/run.json",
+    "prediction_policy": "released_croco_identity",
+    "inference_performed_for_this_page": false,
+    "suggested_caption": "Saved frozen-CroCo identity-path example on clean Spring test scene 0003, frame 0001. Left/right input and left-referenced predicted disparity share the full frame. Source prediction: 1920 \u00d7 1080; display: 1280 \u00d7 720. Disparity colors span 9\u201322 px, with no source values clipped. This sample is not a new selector evaluation."
+  }
+}

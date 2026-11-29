@@ -1,0 +1,28 @@
+{
+  "source": "Paper appendix, Results by corruption type, Table condition-gains",
+  "metric": "Relative ground-truth mean absolute disparity-error reduction (%) versus unchanged CroCo; positive is better",
+  "protocol": "144 Spring pairs, middle severity (2 of 3); one five-crop-voted treatment per pair, followed by inference and scoring on five separate 352x704 crops",
+  "scope": "Crop diagnostic covering 55.65% of each image; overlapping pixels count separately. These are not complete-map official results or the six-fold center-crop result pooled over severities 1-3.",
+  "conditions": [
+    {"name": "Gaussian noise", "center": 20.011, "pair_vote": 17.809},
+    {"name": "Impulse noise", "center": 25.665, "pair_vote": 27.303},
+    {"name": "Speckle noise", "center": 20.875, "pair_vote": -0.462},
+    {"name": "Shot noise", "center": 25.514, "pair_vote": 17.960},
+    {"name": "Defocus blur", "center": 0.591, "pair_vote": 0.162},
+    {"name": "Gaussian blur", "center": 0.421, "pair_vote": 0.257},
+    {"name": "Glass blur", "center": 0.067, "pair_vote": -0.007},
+    {"name": "Motion blur", "center": 0.044, "pair_vote": -0.018},
+    {"name": "Brightness", "center": -0.011, "pair_vote": 0.000},
+    {"name": "Contrast", "center": 0.000, "pair_vote": 0.000},
+    {"name": "Saturation", "center": 0.000, "pair_vote": 0.000},
+    {"name": "Zoom blur", "center": 0.066, "pair_vote": 0.005},
+    {"name": "Pixelation", "center": 3.650, "pair_vote": 1.534},
+    {"name": "JPEG", "center": 1.967, "pair_vote": 2.496},
+    {"name": "Elastic transform", "center": 0.000, "pair_vote": 0.000},
+    {"name": "Fog", "center": 0.000, "pair_vote": 0.000},
+    {"name": "Spatter", "center": 1.131, "pair_vote": 1.526},
+    {"name": "Frost", "center": 7.409, "pair_vote": 0.830},
+    {"name": "Snow", "center": 2.720, "pair_vote": -0.012},
+    {"name": "Rain", "center": -0.376, "pair_vote": -0.084}
+  ]
+}
