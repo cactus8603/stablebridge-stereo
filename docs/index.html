@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087f83">
+  <meta name="description" content="CroCo-StableBridge chooses when to denoise or sharpen a stereo pair, balancing predicted benefit and harm while keeping CroCo-Stereo frozen. NeurIPS 2026 RoCo-Spring Workshop.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CroCo-StableBridge — Risk-Aware Input Routing for a Frozen Stereo Matcher">
+  <meta property="og:description" content="Choose when to preprocess. Keep the stereo matcher frozen.">
+  <meta property="og:image" content="https://cactus8603.github.io/stablebridge-stereo/figures/example.png">
+  <meta property="og:url" content="https://cactus8603.github.io/stablebridge-stereo/">
+  <link rel="canonical" href="https://cactus8603.github.io/stablebridge-stereo/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <title>CroCo-StableBridge | Stereo Matching</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="#" aria-label="StableBridge home"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 19V5h8v14M22 19V5h8v14M10 12h12M16 7v10"/></svg>StableBridge<span class="wordmark-detail"> / stereo</span></a>
+      <div class="nav-links"><a href="#method">Method</a><a href="#results">Results</a><a href="#resources">Resources</a><a class="nav-paper" href="paper.pdf">Paper <span aria-hidden="true">↗</span></a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="paper-title">
+      <p class="eyebrow venue">NEURIPS 2026 <span aria-hidden="true">/</span> ROCO-SPRING WORKSHOP</p>
+      <h1 id="paper-title">CroCo-<span>StableBridge</span></h1>
+      <p class="paper-subtitle">Risk-Aware Input Routing<br class="desktop-break"> for a Frozen Stereo Matcher</p>
+      <p class="authors"><span>Shao-Kai Liu<sup>1</sup></span><span>Yun-Tze Tsai<sup>1</sup></span><span>Chih-Chung Hsu<sup>1,2</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> National Yang Ming Chiao Tung University</span><span><sup>2</sup> National Cheng Kung University</span></p>
+      <div class="hero-actions">
+        <a class="button primary" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Zm0 0v5h5M9 12h6m-6 4h6"/></svg>Read the paper</a>
+        <a class="button" href="https://github.com/cactus8603/stablebridge-stereo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg>Code</a>
+        <a class="button" href="https://drive.google.com/file/d/1XDp8a5N77kJrabzSdFfXm33w1WJyCLFK/view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Weights</a>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/scene-0022.webp" width="1600" height="900" alt="Rocky Spring scene used in the paper’s clean and noisy stereo example" fetchpriority="high">
+        <!-- Spring scene 0022/frame_left_0001, resized from 1920×1080 to 1600×900; outside the 36 development scenes. -->
+        <div class="hero-overlay"><p>Choose when to preprocess.<br><strong>Keep the matcher frozen.</strong></p><div class="treatment-tags" aria-label="Three available treatments"><span>Unchanged</span><span>Denoise</span><span>Sharpen</span></div></div>
+        <figcaption>SPRING · SCENE 0022 <span>Observed left view</span></figcaption>
+      </figure>
+      <div class="hero-summary"><p>A small input selector balances predicted benefit and harm before stereo matching. When a treatment is not accepted, the original stereo pair passes through unchanged.</p><a class="text-link" href="#example">Explore the example <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="example-section section" id="example" aria-labelledby="example-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">THE MOTIVATION</p><h2 id="example-title">The same treatment.<br>A different outcome.</h2></div><p>Denoising can remove harmful noise. It can also remove texture needed for matching. A useful selector needs to know when to leave the input alone.</p></div>
+        <div class="example-toolbar"><div class="tabs" role="tablist" aria-label="Example input condition"><button id="tab-noisy" type="button" role="tab" aria-selected="true" aria-controls="example-panel" data-condition="noisy">Gaussian noise</button><button id="tab-clean" type="button" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-condition="clean">Clean input</button></div><span class="example-meta">Scene 0022 · outside development scenes</span></div>
+        <div id="example-panel" class="example-grid" role="tabpanel" aria-labelledby="tab-noisy" tabindex="0">
+          <figure class="example-tile"><figcaption><span>Observed input</span><span class="tile-type">RGB</span></figcaption><svg class="example-crop" viewBox="12 467 382 190" role="img" aria-label="Gaussian noise input crop" id="input-crop"><image href="figures/example.png" width="1943" height="764"/></svg><div class="tile-caption"><span id="condition-description">Gaussian noise, severity 2</span><span>704 × 352 crop</span></div></figure>
+          <figure class="example-tile" id="unchanged-tile"><figcaption><span>Unchanged CroCo</span><span class="tile-type">ERROR</span></figcaption><svg class="example-crop" viewBox="480 467 380 190" role="img" aria-label="Unchanged CroCo absolute disparity error map" id="unchanged-crop"><image href="figures/example.png" width="1943" height="764"/></svg><div class="tile-caption"><span>Mean absolute error</span><strong id="unchanged-error">0.932 <small>px</small></strong></div><span class="selection-tag" id="unchanged-selection" hidden>StableBridge keeps unchanged</span></figure>
+          <figure class="example-tile selected" id="denoised-tile"><figcaption><span>Denoised CroCo</span><span class="tile-type">ERROR</span></figcaption><svg class="example-crop" viewBox="938 467 380 190" role="img" aria-label="Denoised CroCo absolute disparity error map" id="denoised-crop"><image href="figures/example.png" width="1943" height="764"/></svg><div class="tile-caption"><span>Mean absolute error</span><strong id="denoised-error">0.840 <small>px</small></strong></div><span class="selection-tag" id="denoised-selection">StableBridge selects denoising</span></figure>
+        </div>
+        <div class="example-footnote"><p><span class="color-scale" aria-hidden="true"></span>Absolute disparity error · darker is better · <span id="scale-maximum">0–2.556 px</span></p><p id="example-explanation" aria-live="polite">StableBridge accepts denoising; the observed error falls from 0.932 to 0.840 px.</p></div>
+        <p class="caption">Recorded results from the paper, not live inference. The two error maps use the same scale within each condition; scales differ between conditions. Ground truth measures the outcome afterward and is not an input to the selector. <a href="figures/example.png">View the complete comparison</a>.</p>
+      </div>
+    </section>
+
+    <section class="section shell method-section" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><div><p class="eyebrow">THE METHOD</p><h2 id="method-title">Propose. Check. Then match.</h2></div><p>StableBridge selects an input treatment while all CroCo-Stereo weights remain frozen.</p></div>
+      <div class="method-steps"><article><span class="step-label">EARLY FEATURES · BLOCK 1</span><h3>Propose a treatment</h3><p>A conservative gain score chooses mild denoising or sharpening, and an early head estimates the proposal’s benefit.</p></article><article><span class="step-label">DEEPER FEATURES · BLOCK 8</span><h3>Check for harm</h3><p>A deeper head estimates harm. Accept the proposal only when the benefit score minus the harm score reaches a fixed margin.</p></article><article><span class="step-label">FIVE CROP DECISIONS</span><h3>Agree across the pair</h3><p>Apply a treatment to both full-resolution views when at least three of five crops select it. Otherwise, keep the pair unchanged.</p></article></div>
+      <figure class="method-figure"><a href="figures/overview.png" aria-label="Open the full method diagram"><img src="figures/overview.png" width="1930" height="865" alt="StableBridge architecture: three treatments share a frozen CroCo encoder; block 1 proposes a treatment and benefit, block 8 estimates harm, and five crops vote before full-resolution stereo inference" loading="lazy"></a><figcaption>The selector inspects three candidates: unchanged, mild denoising, and mild sharpening. Both views receive the same treatment parameters, preserving image geometry.</figcaption></figure>
+      <div class="rule-strip"><p class="rule-label">THE ACCEPTANCE RULE</p><p class="rule-equation">benefit − harm <span>≥</span> τ</p><p>Accept the proposed treatment.<br>Otherwise, retain the original pair.</p></div>
+    </section>
+
+    <section class="results-section section" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">THE RESULTS</p><h2 id="results-title">Less error on corrupted inputs.<br>Clean accuracy preserved.</h2></div><p>Six-fold scene-held-out evaluation on Spring, with synthesized corruptions. Models and thresholds are fitted without the held-out scenes.</p></div>
+        <div class="result-highlights"><article><p class="result-number">5.08<span>%</span></p><h3>Lower corrupted-crop error</h3><p>2.724 → 2.586 px Abs</p><span>95% scene-bootstrap range: 3.60–6.57%</span></article><article><p class="result-number">0.684<span>px</span></p><h3>Clean-crop error unchanged</h3><p>0.684 → 0.684 px Abs</p><span>Observed in this local evaluation</span></article><article><p class="result-number">4.55<span>pp</span></p><h3>Lower harm rate</h3><p>26.59% → 22.04%</p><span>Among changed corrupted crops,<br>at matched total modification counts</span></article></div>
+        <div class="results-detail"><div><h3>A selector evaluated on unseen scenes</h3><p>The local set contains 144 stereo pairs from 36 scenes, evaluated clean and under 20 corruption types at three severity levels. The six outer folds hold out scenes from both head fitting and threshold selection.</p><p class="small-note">Scene-bootstrap intervals keep fitted models, thresholds, and decisions fixed. They measure sensitivity to scene composition and exclude retraining variation.</p></div><div class="table-wrap"><table><caption>Scene-held-out center-crop results · Abs ↓</caption><thead><tr><th scope="col">Input</th><th scope="col">Frozen CroCo</th><th scope="col">StableBridge</th></tr></thead><tbody><tr><th scope="row">Clean</th><td>0.684 px</td><td>0.684 px</td></tr><tr><th scope="row">Corrupted</th><td>2.724 px</td><td class="best">2.586 px</td></tr></tbody></table><p class="small-note">144 clean crops and 8,640 corrupted crops; equal weight per crop.</p></div></div>
+        <details class="evaluation-details"><summary>What the harm comparison and official score tell us</summary><div><p><strong>Harm check.</strong> Compared with benefit-only selection at matched total modification counts over clean and corrupted examples, the harm check reduces the fraction of changed corrupted crops whose Abs worsens by more than 0.001 px. Its 4.55 percentage-point reduction has a 95% scene-bootstrap range of 2.67–6.39 points. It does not clearly improve overall gain under scene resampling.</p><p><strong>Official system.</strong> The submitted full-resolution system obtains an RbS score of <strong>0.1456</strong>. A matched CroCo-only official submission was not completed, so this is an end-to-end score rather than a measurement of the selector’s incremental effect.</p><p><strong>Scope.</strong> Results cover one matcher and dataset. Most gain in the five-crop diagnostic comes from noise corruptions, and a treatment can help the center while hurting other regions. Scene-held-out testing does not independently evaluate architecture selection.</p></div></details>
+      </div>
+    </section>
+
+    <section class="section shell abstract-section" aria-labelledby="abstract-title"><p class="eyebrow">IN THE PAPER</p><h2 id="abstract-title">Abstract</h2><p>Simple preprocessing can improve stereo matching under image corruption, but a treatment that helps one pair may harm another. We present StableBridge, an input selector for a frozen CroCo-Stereo matcher. Early encoder features propose denoising or sharpening and estimate its benefit; deeper features estimate its harm. StableBridge applies the proposal only when the benefit score exceeds the harm score by a fixed margin and otherwise leaves the pair unchanged. In scene-held-out cross-validation on Spring with synthesized corruptions, it reduces corrupted-crop mean absolute disparity error (Abs) by 5.08% without changing clean-crop error. At matched total modification counts over clean and corrupted examples, the harm check lowers the fraction of changed corrupted crops that worsen by 4.55 percentage points, although it does not clearly improve overall gain under scene resampling. The official system obtains RbS 0.1456; without a matched CroCo-only submission, this is an end-to-end result rather than an estimate of the selector’s incremental effect.</p></section>
+
+    <section class="section resources-section" id="resources" aria-labelledby="resources-title"><div class="shell"><div class="section-heading"><div><p class="eyebrow">EXPLORE & REPRODUCE</p><h2 id="resources-title">Everything to get started.</h2></div><p>Read the paper, inspect the selector, or reproduce the supplied scene-held-out evaluation.</p></div><div class="resource-links"><a href="paper.pdf"><span class="resource-type">PDF</span><div><h3>Paper</h3><p>Method, experiments, and appendix</p></div><span class="resource-icon" aria-hidden="true">↗</span></a><a href="https://github.com/cactus8603/stablebridge-stereo"><span class="resource-type">CODE</span><div><h3>GitHub repository</h3><p>Training, inference, and evaluation</p></div><span class="resource-icon" aria-hidden="true">↗</span></a><a href="https://drive.google.com/file/d/1XDp8a5N77kJrabzSdFfXm33w1WJyCLFK/view"><span class="resource-type">MODEL</span><div><h3>Pretrained weights</h3><p>CroCo, fixed evidence module, and selector heads</p></div><span class="resource-icon" aria-hidden="true">↗</span></a></div><div class="reproduce-note"><span>REPRODUCE THE EVALUATION</span><code>python evaluate.py --output runs/evaluation.json</code><p>Uses supplied held-out predictions on CPU. See the <a href="https://github.com/cactus8603/stablebridge-stereo#installation">installation instructions</a> first.</p></div></div></section>
+
+    <section class="section shell citation-section" aria-labelledby="citation-title"><div class="citation-heading"><div><p class="eyebrow">REFERENCE</p><h2 id="citation-title">Citation</h2></div><button class="copy-button" type="button" id="copy-citation">Copy BibTeX</button></div><pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@misc{liu2026crocostablebridge,
+  title={CroCo-StableBridge: Risk-Aware Input Routing for a Frozen Stereo Matcher},
+  author={Liu, Shao-Kai and Tsai, Yun-Tze and Hsu, Chih-Chung},
+  year={2026},
+  howpublished={RoCo-Spring Workshop, NeurIPS 2026},
+  url={https://github.com/cactus8603/stablebridge-stereo/blob/main/docs/paper.pdf}
+}</code></pre><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></section>
+  </main>
+  <footer class="site-footer shell"><p><strong>CroCo-StableBridge</strong><span>NeurIPS 2026 · RoCo-Spring Workshop</span></p><p>Built on <a href="https://github.com/naver/croco">CroCo</a> · Evaluated on <a href="https://spring-benchmark.org/">Spring</a><a class="back-top" href="#">Back to top</a></p></footer>
+</body>
+</html>

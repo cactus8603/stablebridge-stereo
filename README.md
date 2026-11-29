@@ -5,6 +5,8 @@ Code for our **NeurIPS 2026 RoCo-Spring Workshop** paper:
 [CroCo-StableBridge: Risk-Aware Input Routing for a Frozen Stereo Matcher](docs/paper.pdf)<br>
 Shao-Kai Liu, Yun-Tze Tsai and Chih-Chung Hsu
 
+[Project page](https://cactus8603.github.io/stablebridge-stereo/)
+
 ![StableBridge keeps a clean crop unchanged and selects denoising for its noisy counterpart](docs/figures/example.png)
 
 Example from scene 0022, outside the selector's development scenes: denoising
