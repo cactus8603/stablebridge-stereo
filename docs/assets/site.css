@@ -172,3 +172,55 @@
   .practical-grid .evaluation-details { font-size: .81rem; }
   .table-scroll-hint { display: block; color: var(--muted); font-size: .76rem; margin-block: 12px; }
 }
+
+/* Reader orientation and precision-specific cost presentation. */
+.research-lead { max-width: 820px; margin-top: 20px; color: var(--muted); font-size: 1.06rem; line-height: 1.75; }
+.contribution-summary { max-width: 1000px; margin-top: 30px; padding: 22px 25px; border-left: 3px solid #91bec1; background: var(--pale); border-radius: 0 5px 5px 0; }
+.contribution-summary ul { margin: 13px 0 0; padding-left: 19px; }
+.contribution-summary li { font-size: .94rem; line-height: 1.75; padding-left: 3px; }
+.contribution-summary li + li { margin-top: 7px; }
+.contribution-summary strong { font-weight: 600; }
+.score-guide { margin-top: 28px; }
+.score-guide h3, .evaluation-guide h3 { font-size: 1.125rem; line-height: 1.5; font-weight: 600; letter-spacing: -.025em; }
+.score-guide dl, .evaluation-guide dl { margin: 17px 0 0; }
+.score-guide dl > div, .evaluation-guide dl > div { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; padding: 17px 0; border-top: 1px solid var(--line); }
+.score-guide dt, .evaluation-guide dt { font-size: .94rem; font-weight: 550; }
+.score-guide dd, .evaluation-guide dd { margin: 0; font-size: .94rem; line-height: 1.8; color: var(--muted); }
+.score-guide > p { max-width: 960px; margin-top: 13px; font-size: .875rem; line-height: 1.8; color: var(--muted); }
+.evaluation-guide { margin-top: 34px; }
+.evaluation-guide dd strong { font-weight: 550; color: var(--ink); }
+.evaluation-guide dl > div { border-color: #cfdddf; }
+.evaluation-guide > .small-note { margin-top: 16px; }
+.io-output figcaption strong { max-width: 75%; }
+.precision-note { padding: 11px 15px; background: var(--pale); border-left: 2px solid #91bec1; }
+.release-costs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 22px 0 0; }
+.release-costs > div { border-block: 1px solid var(--line); padding-block: 17px; }
+.release-costs dt { font-size: .81rem; line-height: 1.6; color: var(--muted); }
+.release-costs dd { margin: 9px 0 0; color: var(--teal-dark); font-size: 2rem; letter-spacing: -.045em; line-height: 1.25; }
+.release-costs dd span { display: block; font-size: .8rem; letter-spacing: 0; margin-top: 5px; color: var(--muted); }
+.bf16-audit p + p, .compute-details p + p { margin-top: 15px; }
+.paper-abstract > div { max-width: 950px; line-height: 1.9; }
+@media (max-width: 1000px) {
+  .score-guide dl > div, .evaluation-guide dl > div { grid-template-columns: 190px minmax(0, 1fr); gap: 25px; }
+}
+@media (max-width: 700px) {
+  .research-lead { font-size: .94rem; line-height: 1.75; margin-top: 17px; }
+  .contribution-summary { padding: 18px 18px; margin-top: 24px; }
+  .contribution-summary li { font-size: .85rem; line-height: 1.75; }
+  .contribution-summary ul { padding-left: 16px; }
+  .contribution-summary li + li { margin-top: 10px; }
+  .score-guide { margin-top: 25px; }
+  .score-guide h3, .evaluation-guide h3 { font-size: 1.05rem; }
+  .score-guide dl > div, .evaluation-guide dl > div { grid-template-columns: 1fr; gap: 7px; padding-block: 17px; }
+  .score-guide dt, .evaluation-guide dt { font-size: .875rem; }
+  .score-guide dd, .evaluation-guide dd { font-size: .85rem; }
+  .score-guide > p { font-size: .81rem; }
+  .evaluation-guide { margin-top: 28px; }
+  .evaluation-guide > .small-note { font-size: .77rem; }
+  .io-output figcaption { align-items: flex-start; }
+  .io-output figcaption strong { max-width: 70%; }
+  .release-costs { gap: 14px; }
+  .release-costs dt { font-size: .77rem; }
+  .release-costs dd { font-size: 1.8rem; }
+  .release-costs dd span { font-size: .77rem; }
+}
