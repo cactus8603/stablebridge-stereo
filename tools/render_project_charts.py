@@ -56,9 +56,12 @@ def render(*, mobile: bool) -> None:
                 fontsize=10.8 if mobile else 11.2,
                 color="#a04c21" if value < 0 else "#31535b")
     name = "condition-gains-mobile.svg" if mobile else "condition-gains.svg"
-    fig.savefig(ASSETS / name, metadata={"Date": None,
+    destination = ASSETS / name
+    fig.savefig(destination, metadata={"Date": None,
         "Description": DATA["protocol"] + ". " + DATA["scope"]})
     plt.close(fig)
+    destination.write_text("\n".join(line.rstrip() for line in
+                                    destination.read_text().splitlines()) + "\n")
 
 
 if __name__ == "__main__":
