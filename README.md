@@ -152,6 +152,8 @@ cross-validation predictions for final fitting.
 
 已完成的課程實驗、兩種選擇器訓練配方與保留測試結果見 [繁體中文成果報告](docs/kitti_sintel_results_zh.md)。本次實際環境為 Python 3.12.16、PyTorch 2.9.1+cu128；資料來源、完整性檢查及本機執行產物詳見報告。
 
+簡報使用的 [seed、硬體與計時核對](docs/stereo_audit_zh.md) 附有 [機器可讀數據](docs/stereo-audit.json) 和 [重算程式](tools/audit_stereo_results.py)。
+
 此分支保留 `runs/` 中的課程實驗結果、選擇器與推論檢查紀錄。期末簡報、完整特徵檔及高解析度原圖僅保留於本機。原始資料集、完整 CroCo 權重及逐筆暫存檔需依下方步驟另外準備。
 
 The course project fits an independent selector and threshold for each dataset.

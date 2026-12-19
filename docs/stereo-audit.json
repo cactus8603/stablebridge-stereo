@@ -1,0 +1,251 @@
+{
+  "audit_environment": {
+    "cpu": "Intel(R) Core(TM) i9-14900KF",
+    "torch": "2.9.1+cu128",
+    "torch_intraop_threads": 2,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2"
+    }
+  },
+  "datasets": {
+    "kitti2015": {
+      "metric": "d1_percent",
+      "feature_sha256": "c96aedd7f286605745f080d220ed1877c08a475df9e704c6e3c1e90d976e05b1",
+      "seed_audit": {
+        "model": {
+          "seeds": {
+            "17": {
+              "threshold": 0.6623637676239014,
+              "corrupted": 24.94398435326274,
+              "clean": 4.595819898852682,
+              "corrupted_action_counts": [
+                87,
+                5,
+                0
+              ]
+            },
+            "43": {
+              "threshold": 0.7178404331207275,
+              "corrupted": 24.843225748375588,
+              "clean": 4.595819898852682,
+              "corrupted_action_counts": [
+                86,
+                6,
+                0
+              ]
+            },
+            "89": {
+              "threshold": 0.6138381958007812,
+              "corrupted": 22.756243964713008,
+              "clean": 4.595819898852682,
+              "corrupted_action_counts": [
+                46,
+                24,
+                22
+              ]
+            }
+          },
+          "ensemble_max_output_difference": 0.0
+        },
+        "transfer": {
+          "seeds": {
+            "17": {
+              "threshold": 0.7427561283111572,
+              "corrupted": 23.053977970179545,
+              "clean": 4.430678079837641,
+              "corrupted_action_counts": [
+                44,
+                30,
+                18
+              ]
+            },
+            "43": {
+              "threshold": 0.7600157856941223,
+              "corrupted": 23.189516195027743,
+              "clean": 4.574706623676328,
+              "corrupted_action_counts": [
+                46,
+                44,
+                2
+              ]
+            },
+            "89": {
+              "threshold": 0.7212370038032532,
+              "corrupted": 22.924925121524083,
+              "clean": 4.430678079837641,
+              "corrupted_action_counts": [
+                35,
+                41,
+                16
+              ]
+            }
+          },
+          "ensemble_max_output_difference": 0.0
+        }
+      },
+      "training_rerun": {
+        "scratch": {
+          "six_heads_seconds": 4.330285956006264,
+          "head_seconds": {
+            "depth-1/seed-17": 1.3663332099968102,
+            "depth-1/seed-43": 0.5942114430072252,
+            "depth-1/seed-89": 0.6152709790039808,
+            "depth-8/seed-17": 0.5948146500159055,
+            "depth-8/seed-43": 0.5823687269876245,
+            "depth-8/seed-89": 0.5772552489943337
+          }
+        },
+        "fine_tune": {
+          "six_heads_seconds": 0.8893048600002658,
+          "head_seconds": {
+            "depth-1/seed-17": 0.14616763198864646,
+            "depth-1/seed-43": 0.14608731199405156,
+            "depth-1/seed-89": 0.14549986299243756,
+            "depth-8/seed-17": 0.16115487599745393,
+            "depth-8/seed-43": 0.14345192498876713,
+            "depth-8/seed-89": 0.14692642400041223
+          }
+        }
+      },
+      "preparation_file_timestamps": {
+        "device_recorded": "NVIDIA GeForce RTX 4090",
+        "recipe_mtime_utc": "2026-12-14T10:44:19.866829+00:00",
+        "archive_mtime_utc": "2026-12-14T10:51:03.529901+00:00",
+        "mtime_difference_seconds": 403.663072347641
+      }
+    },
+    "sintel": {
+      "metric": "abs_px",
+      "feature_sha256": "c6546ead2a0373aaac62d36d8a066247a2960b5482a4694a4ac7485f7d3cdbe0",
+      "seed_audit": {
+        "model": {
+          "seeds": {
+            "17": {
+              "threshold": 0.574334979057312,
+              "corrupted": 7.489714541191725,
+              "clean": 4.122877490668863,
+              "corrupted_action_counts": [
+                119,
+                41,
+                0
+              ]
+            },
+            "43": {
+              "threshold": 0.632135272026062,
+              "corrupted": 7.487506852000189,
+              "clean": 4.122877490668863,
+              "corrupted_action_counts": [
+                117,
+                43,
+                0
+              ]
+            },
+            "89": {
+              "threshold": 0.5980528593063354,
+              "corrupted": 7.583230071932365,
+              "clean": 4.122877490668863,
+              "corrupted_action_counts": [
+                119,
+                41,
+                0
+              ]
+            }
+          },
+          "ensemble_max_output_difference": 0.0
+        },
+        "transfer": {
+          "seeds": {
+            "17": {
+              "threshold": 0.7375377416610718,
+              "corrupted": 9.192958640638901,
+              "clean": 4.122877490668863,
+              "corrupted_action_counts": [
+                122,
+                38,
+                0
+              ]
+            },
+            "43": {
+              "threshold": 0.7478415966033936,
+              "corrupted": 9.246700399152578,
+              "clean": 4.122877490668863,
+              "corrupted_action_counts": [
+                125,
+                35,
+                0
+              ]
+            },
+            "89": {
+              "threshold": 0.9156453609466553,
+              "corrupted": 9.530599019092731,
+              "clean": 4.122877490668863,
+              "corrupted_action_counts": [
+                160,
+                0,
+                0
+              ]
+            }
+          },
+          "ensemble_max_output_difference": 0.0
+        }
+      },
+      "training_rerun": {
+        "scratch": {
+          "six_heads_seconds": 5.589985304017318,
+          "head_seconds": {
+            "depth-1/seed-17": 0.9097391270042863,
+            "depth-1/seed-43": 0.9029016490094364,
+            "depth-1/seed-89": 0.9065151490212884,
+            "depth-8/seed-17": 0.9402048990014009,
+            "depth-8/seed-43": 0.9638242619985249,
+            "depth-8/seed-89": 0.9667805600038264
+          }
+        },
+        "fine_tune": {
+          "six_heads_seconds": 1.3966707520012278,
+          "head_seconds": {
+            "depth-1/seed-17": 0.24019375201896764,
+            "depth-1/seed-43": 0.22772527698543854,
+            "depth-1/seed-89": 0.23022369100362994,
+            "depth-8/seed-17": 0.22916363598778844,
+            "depth-8/seed-43": 0.2320578810176812,
+            "depth-8/seed-89": 0.23728891802602448
+          }
+        }
+      },
+      "preparation_file_timestamps": {
+        "device_recorded": "NVIDIA GeForce RTX 4090",
+        "recipe_mtime_utc": "2026-12-14T11:06:46.031360+00:00",
+        "archive_mtime_utc": "2026-12-14T11:15:23.453197+00:00",
+        "mtime_difference_seconds": 517.4218363761902
+      }
+    }
+  },
+  "kitti_image_sizes": {
+    "pairs": 142,
+    "height_width_counts": [
+      {
+        "height": 370,
+        "width": 1224,
+        "count": 1
+      },
+      {
+        "height": 374,
+        "width": 1238,
+        "count": 10
+      },
+      {
+        "height": 375,
+        "width": 1242,
+        "count": 130
+      },
+      {
+        "height": 376,
+        "width": 1241,
+        "count": 1
+      }
+    ]
+  }
+}
