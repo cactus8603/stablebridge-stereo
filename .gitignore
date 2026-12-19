@@ -4,3 +4,7 @@ __pycache__/
 .pytest_cache/
 weights/
 *.zip
+docs/presentation/*.pptx
+docs/presentation/*.pdf
+docs/figures/stereo-datasets.png
+docs/figures/sintel-impulse-noise-cases.png

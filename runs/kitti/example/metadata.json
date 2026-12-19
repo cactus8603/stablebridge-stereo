@@ -1,0 +1,28 @@
+{
+  "mode": "center",
+  "reference": "left",
+  "units": "native image pixels (x_left minus x_right)",
+  "input_shape_hw": [
+    375,
+    1242
+  ],
+  "bounds_xyxy_half_open": [
+    269,
+    11,
+    973,
+    363
+  ],
+  "route_action": "identity",
+  "route_crop_origins_yx": [
+    [
+      11,
+      269
+    ]
+  ],
+  "route_votes": [
+    "P0"
+  ],
+  "dataset": "kitti2015",
+  "bundle_sha256": "9b68e8b2e5be7540dee470580adab4236a57a53a901e3e13c114d690cf6b8245",
+  "checkpoint_sha256": "123273a722a58134c6816efe5122c427815c92f82896be4d484e6d21b52da575"
+}

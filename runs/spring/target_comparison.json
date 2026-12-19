@@ -1,0 +1,123 @@
+{
+  "description": "Within-dataset crop-mean Abs relative to frozen CroCo, restricted to four shared synthetic corruption types at severity 2. Different held-out protocols.",
+  "kitti": {
+    "gaussian_blur": {
+      "crop_mean_abs_raw": 1.9510362654064122,
+      "crop_mean_abs_routed": 1.9510362654064122,
+      "crops": 23,
+      "relative_reduction_pct": 0.0
+    },
+    "gaussian_noise": {
+      "crop_mean_abs_raw": 1.892592886071471,
+      "crop_mean_abs_routed": 1.892592886071471,
+      "crops": 23,
+      "relative_reduction_pct": 0.0
+    },
+    "impulse_noise": {
+      "crop_mean_abs_raw": 2.6595986842024457,
+      "crop_mean_abs_routed": 2.605211673418651,
+      "crops": 23,
+      "relative_reduction_pct": 2.0449329858239262
+    },
+    "jpeg_compression": {
+      "crop_mean_abs_raw": 10.051416807016704,
+      "crop_mean_abs_routed": 10.051416807016704,
+      "crops": 23,
+      "relative_reduction_pct": 0.0
+    },
+    "pooled": {
+      "crop_mean_abs_raw": 4.138661160674259,
+      "crop_mean_abs_routed": 4.12506440797831,
+      "crops": 92,
+      "relative_reduction_pct": 0.32853022192649617
+    }
+  },
+  "paper_headlines": {
+    "all_conditions_and_severities": {
+      "crop_mean_abs_raw": 2.724253637126552,
+      "crop_mean_abs_routed": 2.585895921080589,
+      "crops": 8640,
+      "relative_reduction_pct": 5.078738417025587
+    },
+    "matched_benefit_only": {
+      "corrupted_harmed": 707,
+      "corrupted_modified": 2659,
+      "native_modified": 9
+    },
+    "native": {
+      "crop_mean_abs_raw": 0.6843837671266455,
+      "crop_mean_abs_routed": 0.6843837671266455,
+      "crops": 144,
+      "relative_reduction_pct": 0.0
+    },
+    "selector": {
+      "corrupted_harmed": 588,
+      "corrupted_modified": 2668,
+      "native_modified": 0
+    }
+  },
+  "sintel": {
+    "gaussian_blur": {
+      "crop_mean_abs_raw": 4.104232882968432,
+      "crop_mean_abs_routed": 4.104232882968432,
+      "crops": 40,
+      "relative_reduction_pct": 0.0
+    },
+    "gaussian_noise": {
+      "crop_mean_abs_raw": 5.937858739518754,
+      "crop_mean_abs_routed": 5.360062119791432,
+      "crops": 40,
+      "relative_reduction_pct": 9.730723566760883
+    },
+    "impulse_noise": {
+      "crop_mean_abs_raw": 15.898852142735336,
+      "crop_mean_abs_routed": 7.834658477153994,
+      "crops": 40,
+      "relative_reduction_pct": 50.721860881422906
+    },
+    "jpeg_compression": {
+      "crop_mean_abs_raw": 14.132205417440833,
+      "crop_mean_abs_routed": 14.132205417440833,
+      "crops": 40,
+      "relative_reduction_pct": 0.0
+    },
+    "pooled": {
+      "crop_mean_abs_raw": 10.01828729566584,
+      "crop_mean_abs_routed": 7.857789724338673,
+      "crops": 160,
+      "relative_reduction_pct": 21.56553817598994
+    }
+  },
+  "spring": {
+    "gaussian_blur": {
+      "crop_mean_abs_raw": 1.080343482653714,
+      "crop_mean_abs_routed": 1.075798756805145,
+      "crops": 144,
+      "relative_reduction_pct": 0.42067415794515833
+    },
+    "gaussian_noise": {
+      "crop_mean_abs_raw": 2.466471055522561,
+      "crop_mean_abs_routed": 1.9729116265144613,
+      "crops": 144,
+      "relative_reduction_pct": 20.01075292989933
+    },
+    "impulse_noise": {
+      "crop_mean_abs_raw": 3.8651206326774425,
+      "crop_mean_abs_routed": 2.8731262370323143,
+      "crops": 144,
+      "relative_reduction_pct": 25.665289389892987
+    },
+    "jpeg_compression": {
+      "crop_mean_abs_raw": 5.116763612876336,
+      "crop_mean_abs_routed": 5.016104002379709,
+      "crops": 144,
+      "relative_reduction_pct": 1.9672515307003229
+    },
+    "pooled": {
+      "crop_mean_abs_raw": 3.1321746959325134,
+      "crop_mean_abs_routed": 2.7344851556829073,
+      "crops": 576,
+      "relative_reduction_pct": 12.696914407936806
+    }
+  }
+}

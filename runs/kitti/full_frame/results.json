@@ -1,0 +1,1582 @@
+{
+  "dataset": "kitti2015",
+  "groups": [
+    "drive:2011_09_26_drive_0013_sync",
+    "drive:2011_09_26_drive_0015_sync",
+    "drive:2011_09_26_drive_0017_sync",
+    "drive:2011_09_26_drive_0029_sync",
+    "drive:2011_09_26_drive_0070_sync",
+    "drive:2011_09_29_drive_0071_sync"
+  ],
+  "metrics": "pixel-weighted within each evaluation area; severity 2",
+  "rows": [
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.066842708730083,
+          "d1_percent": 3.8756095372004666,
+          "over_1px_percent": 28.63254255541927
+        },
+        "selector": {
+          "abs_px": 1.066842708730083,
+          "d1_percent": 3.8756095372004666,
+          "over_1px_percent": 28.63254255541927
+        },
+        "valid_pixels": 66854
+      },
+      "condition": "clean",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.7379325843193882,
+          "d1_percent": 7.161487683142812,
+          "over_1px_percent": 31.038480115923363
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.7379325843193882,
+          "d1_percent": 7.161487683142812,
+          "over_1px_percent": 31.038480115923363
+        },
+        "valid_pixels": 93165
+      },
+      "pass_name": "native",
+      "sample_id": "000019_10",
+      "scene": "drive:2011_09_26_drive_0013_sync",
+      "severity": 0
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.3242696257801885,
+          "d1_percent": 4.9585664283363755,
+          "over_1px_percent": 38.449457025757624
+        },
+        "selector": {
+          "abs_px": 1.3242696257801885,
+          "d1_percent": 4.9585664283363755,
+          "over_1px_percent": 38.449457025757624
+        },
+        "valid_pixels": 66854
+      },
+      "condition": "gaussian_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.998172017127261,
+          "d1_percent": 8.988353995599207,
+          "over_1px_percent": 41.92024902055493
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.998172017127261,
+          "d1_percent": 8.988353995599207,
+          "over_1px_percent": 41.92024902055493
+        },
+        "valid_pixels": 93165
+      },
+      "pass_name": "native",
+      "sample_id": "000019_10",
+      "scene": "drive:2011_09_26_drive_0013_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.9182689801952002,
+          "d1_percent": 11.770425105453675,
+          "over_1px_percent": 56.46782541059623
+        },
+        "selector": {
+          "abs_px": 1.9182689801952002,
+          "d1_percent": 11.770425105453675,
+          "over_1px_percent": 56.46782541059623
+        },
+        "valid_pixels": 66854
+      },
+      "condition": "impulse_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 2.4209697071074006,
+          "d1_percent": 12.38125905651264,
+          "over_1px_percent": 55.57666505661998
+        },
+        "crop_votes": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "selector": {
+          "abs_px": 2.4209697071074006,
+          "d1_percent": 12.38125905651264,
+          "over_1px_percent": 55.57666505661998
+        },
+        "valid_pixels": 93165
+      },
+      "pass_name": "native",
+      "sample_id": "000019_10",
+      "scene": "drive:2011_09_26_drive_0013_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.2952568371143223,
+          "d1_percent": 5.5404313878002815,
+          "over_1px_percent": 42.54345289735843
+        },
+        "selector": {
+          "abs_px": 1.2952568371143223,
+          "d1_percent": 5.5404313878002815,
+          "over_1px_percent": 42.54345289735843
+        },
+        "valid_pixels": 66854
+      },
+      "condition": "gaussian_blur",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 2.14216749992469,
+          "d1_percent": 9.293189502495572,
+          "over_1px_percent": 44.57682606128911
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 2.14216749992469,
+          "d1_percent": 9.293189502495572,
+          "over_1px_percent": 44.57682606128911
+        },
+        "valid_pixels": 93165
+      },
+      "pass_name": "native",
+      "sample_id": "000019_10",
+      "scene": "drive:2011_09_26_drive_0013_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 4.650701970060803,
+          "d1_percent": 40.211505669069915,
+          "over_1px_percent": 73.91180782002573
+        },
+        "selector": {
+          "abs_px": 4.650701970060803,
+          "d1_percent": 40.211505669069915,
+          "over_1px_percent": 73.91180782002573
+        },
+        "valid_pixels": 66854
+      },
+      "condition": "jpeg_compression",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 5.265194202082166,
+          "d1_percent": 36.40208232705415,
+          "over_1px_percent": 71.42596468630924
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 5.265194202082166,
+          "d1_percent": 36.40208232705415,
+          "over_1px_percent": 71.42596468630924
+        },
+        "valid_pixels": 93165
+      },
+      "pass_name": "native",
+      "sample_id": "000019_10",
+      "scene": "drive:2011_09_26_drive_0013_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.079428588862035,
+          "d1_percent": 4.024560049656931,
+          "over_1px_percent": 23.68602056736399
+        },
+        "selector": {
+          "abs_px": 1.079428588862035,
+          "d1_percent": 4.024560049656931,
+          "over_1px_percent": 23.68602056736399
+        },
+        "valid_pixels": 59609
+      },
+      "condition": "clean",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.2025167298620958,
+          "d1_percent": 5.830218447886995,
+          "over_1px_percent": 33.01813869270111
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.2025167298620958,
+          "d1_percent": 5.830218447886995,
+          "over_1px_percent": 33.01813869270111
+        },
+        "valid_pixels": 94439
+      },
+      "pass_name": "native",
+      "sample_id": "000038_10",
+      "scene": "drive:2011_09_26_drive_0015_sync",
+      "severity": 0
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.1907207930870887,
+          "d1_percent": 5.45219681591706,
+          "over_1px_percent": 30.465198208324246
+        },
+        "selector": {
+          "abs_px": 1.1907207930870887,
+          "d1_percent": 5.45219681591706,
+          "over_1px_percent": 30.465198208324246
+        },
+        "valid_pixels": 59609
+      },
+      "condition": "gaussian_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.7196404201270024,
+          "d1_percent": 15.456538082783597,
+          "over_1px_percent": 50.01853047999237
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.7196404201270024,
+          "d1_percent": 15.456538082783597,
+          "over_1px_percent": 50.01853047999237
+        },
+        "valid_pixels": 94439
+      },
+      "pass_name": "native",
+      "sample_id": "000038_10",
+      "scene": "drive:2011_09_26_drive_0015_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.996548605263638,
+          "d1_percent": 18.88305457229613,
+          "over_1px_percent": 46.17255783522622
+        },
+        "selector": {
+          "abs_px": 1.996548605263638,
+          "d1_percent": 18.88305457229613,
+          "over_1px_percent": 46.17255783522622
+        },
+        "valid_pixels": 59609
+      },
+      "condition": "impulse_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 2.956975898303507,
+          "d1_percent": 34.56516905092176,
+          "over_1px_percent": 63.18893677400227
+        },
+        "crop_votes": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "selector": {
+          "abs_px": 2.956975898303507,
+          "d1_percent": 34.56516905092176,
+          "over_1px_percent": 63.18893677400227
+        },
+        "valid_pixels": 94439
+      },
+      "pass_name": "native",
+      "sample_id": "000038_10",
+      "scene": "drive:2011_09_26_drive_0015_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.447297302682858,
+          "d1_percent": 6.9200959586639605,
+          "over_1px_percent": 40.76062339579594
+        },
+        "selector": {
+          "abs_px": 1.447297302682858,
+          "d1_percent": 6.9200959586639605,
+          "over_1px_percent": 40.76062339579594
+        },
+        "valid_pixels": 59609
+      },
+      "condition": "gaussian_blur",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.4687227882865246,
+          "d1_percent": 9.467486949247663,
+          "over_1px_percent": 44.78764069928737
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.4687227882865246,
+          "d1_percent": 9.467486949247663,
+          "over_1px_percent": 44.78764069928737
+        },
+        "valid_pixels": 94439
+      },
+      "pass_name": "native",
+      "sample_id": "000038_10",
+      "scene": "drive:2011_09_26_drive_0015_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 10.902825280893614,
+          "d1_percent": 52.69003002902246,
+          "over_1px_percent": 77.81543055578855
+        },
+        "selector": {
+          "abs_px": 10.902825280893614,
+          "d1_percent": 52.69003002902246,
+          "over_1px_percent": 77.81543055578855
+        },
+        "valid_pixels": 59609
+      },
+      "condition": "jpeg_compression",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 8.923056995740223,
+          "d1_percent": 41.76876078738657,
+          "over_1px_percent": 70.17228051970055
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 8.923056995740223,
+          "d1_percent": 41.76876078738657,
+          "over_1px_percent": 70.17228051970055
+        },
+        "valid_pixels": 94439
+      },
+      "pass_name": "native",
+      "sample_id": "000038_10",
+      "scene": "drive:2011_09_26_drive_0015_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.0599442201676774,
+          "d1_percent": 3.5171749234780636,
+          "over_1px_percent": 18.614669538601067
+        },
+        "selector": {
+          "abs_px": 1.0599442201676774,
+          "d1_percent": 3.5171749234780636,
+          "over_1px_percent": 18.614669538601067
+        },
+        "valid_pixels": 35284
+      },
+      "condition": "clean",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.0036733810980343,
+          "d1_percent": 2.790322882896389,
+          "over_1px_percent": 23.045930701047542
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.0036733810980343,
+          "d1_percent": 2.790322882896389,
+          "over_1px_percent": 23.045930701047542
+        },
+        "valid_pixels": 53363
+      },
+      "pass_name": "native",
+      "sample_id": "000044_10",
+      "scene": "drive:2011_09_26_drive_0017_sync",
+      "severity": 0
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.3640295124783048,
+          "d1_percent": 4.605486906246457,
+          "over_1px_percent": 41.755469901371725
+        },
+        "selector": {
+          "abs_px": 1.3640295124783048,
+          "d1_percent": 4.605486906246457,
+          "over_1px_percent": 41.755469901371725
+        },
+        "valid_pixels": 35284
+      },
+      "condition": "gaussian_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.2114549117414875,
+          "d1_percent": 5.187114667466222,
+          "over_1px_percent": 34.52766898412758
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.2114549117414875,
+          "d1_percent": 5.187114667466222,
+          "over_1px_percent": 34.52766898412758
+        },
+        "valid_pixels": 53363
+      },
+      "pass_name": "native",
+      "sample_id": "000044_10",
+      "scene": "drive:2011_09_26_drive_0017_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.507896312016125,
+          "d1_percent": 7.550164380455731,
+          "over_1px_percent": 46.41480557759891
+        },
+        "selector": {
+          "abs_px": 1.507896312016125,
+          "d1_percent": 7.550164380455731,
+          "over_1px_percent": 46.41480557759891
+        },
+        "valid_pixels": 35284
+      },
+      "condition": "impulse_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.4117891430003668,
+          "d1_percent": 8.70265914585012,
+          "over_1px_percent": 45.83887712459944
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.4117891430003668,
+          "d1_percent": 8.70265914585012,
+          "over_1px_percent": 45.83887712459944
+        },
+        "valid_pixels": 53363
+      },
+      "pass_name": "native",
+      "sample_id": "000044_10",
+      "scene": "drive:2011_09_26_drive_0017_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.151213445761836,
+          "d1_percent": 3.8516041265162677,
+          "over_1px_percent": 24.002380682462306
+        },
+        "selector": {
+          "abs_px": 1.151213445761836,
+          "d1_percent": 3.8516041265162677,
+          "over_1px_percent": 24.002380682462306
+        },
+        "valid_pixels": 35284
+      },
+      "condition": "gaussian_blur",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.1405584794281685,
+          "d1_percent": 3.766654798268463,
+          "over_1px_percent": 30.196952944924387
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.1405584794281685,
+          "d1_percent": 3.766654798268463,
+          "over_1px_percent": 30.196952944924387
+        },
+        "valid_pixels": 53363
+      },
+      "pass_name": "native",
+      "sample_id": "000044_10",
+      "scene": "drive:2011_09_26_drive_0017_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 3.7084618377389584,
+          "d1_percent": 29.081169935381475,
+          "over_1px_percent": 67.26561614329441
+        },
+        "selector": {
+          "abs_px": 3.7084618377389584,
+          "d1_percent": 29.081169935381475,
+          "over_1px_percent": 67.26561614329441
+        },
+        "valid_pixels": 35284
+      },
+      "condition": "jpeg_compression",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 3.6433008990775133,
+          "d1_percent": 23.5631430017053,
+          "over_1px_percent": 62.069223994153255
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 3.6433008990775133,
+          "d1_percent": 23.5631430017053,
+          "over_1px_percent": 62.069223994153255
+        },
+        "valid_pixels": 53363
+      },
+      "pass_name": "native",
+      "sample_id": "000044_10",
+      "scene": "drive:2011_09_26_drive_0017_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.0256621146643417,
+          "d1_percent": 4.401897661809556,
+          "over_1px_percent": 33.46662148424263
+        },
+        "selector": {
+          "abs_px": 1.0256621146643417,
+          "d1_percent": 4.401897661809556,
+          "over_1px_percent": 33.46662148424263
+        },
+        "valid_pixels": 29510
+      },
+      "condition": "clean",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.1802224980941025,
+          "d1_percent": 4.713753644437704,
+          "over_1px_percent": 36.66177932824376
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.1802224980941025,
+          "d1_percent": 4.713753644437704,
+          "over_1px_percent": 36.66177932824376
+        },
+        "valid_pixels": 59337
+      },
+      "pass_name": "native",
+      "sample_id": "000070_10",
+      "scene": "drive:2011_09_26_drive_0029_sync",
+      "severity": 0
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 6.80133832823504,
+          "d1_percent": 42.76516435106743,
+          "over_1px_percent": 68.9800067773636
+        },
+        "selector": {
+          "abs_px": 6.80133832823504,
+          "d1_percent": 42.76516435106743,
+          "over_1px_percent": 68.9800067773636
+        },
+        "valid_pixels": 29510
+      },
+      "condition": "gaussian_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 7.334658121980364,
+          "d1_percent": 28.815073225811886,
+          "over_1px_percent": 65.59987865918399
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 7.334658121980364,
+          "d1_percent": 28.815073225811886,
+          "over_1px_percent": 65.59987865918399
+        },
+        "valid_pixels": 59337
+      },
+      "pass_name": "native",
+      "sample_id": "000070_10",
+      "scene": "drive:2011_09_26_drive_0029_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 3.7965100055102856,
+          "d1_percent": 41.68417485598102,
+          "over_1px_percent": 72.42629617078956
+        },
+        "selector": {
+          "abs_px": 3.7965100055102856,
+          "d1_percent": 41.68417485598102,
+          "over_1px_percent": 72.42629617078956
+        },
+        "valid_pixels": 29510
+      },
+      "condition": "impulse_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 3.74237983473725,
+          "d1_percent": 34.538315047946476,
+          "over_1px_percent": 67.22281207341119
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 3.74237983473725,
+          "d1_percent": 34.538315047946476,
+          "over_1px_percent": 67.22281207341119
+        },
+        "valid_pixels": 59337
+      },
+      "pass_name": "native",
+      "sample_id": "000070_10",
+      "scene": "drive:2011_09_26_drive_0029_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.2882554832516444,
+          "d1_percent": 6.933242968485259,
+          "over_1px_percent": 45.88952897322942
+        },
+        "selector": {
+          "abs_px": 1.2882554832516444,
+          "d1_percent": 6.933242968485259,
+          "over_1px_percent": 45.88952897322942
+        },
+        "valid_pixels": 29510
+      },
+      "condition": "gaussian_blur",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.3284821223537528,
+          "d1_percent": 6.3147783002174025,
+          "over_1px_percent": 43.60517046699361
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.3284821223537528,
+          "d1_percent": 6.3147783002174025,
+          "over_1px_percent": 43.60517046699361
+        },
+        "valid_pixels": 59337
+      },
+      "pass_name": "native",
+      "sample_id": "000070_10",
+      "scene": "drive:2011_09_26_drive_0029_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 16.0009481608292,
+          "d1_percent": 66.38427651643511,
+          "over_1px_percent": 86.19112165367672
+        },
+        "selector": {
+          "abs_px": 16.0009481608292,
+          "d1_percent": 66.38427651643511,
+          "over_1px_percent": 86.19112165367672
+        },
+        "valid_pixels": 29510
+      },
+      "condition": "jpeg_compression",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 13.544007642546323,
+          "d1_percent": 53.263562364123565,
+          "over_1px_percent": 76.48853160759728
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 13.544007642546323,
+          "d1_percent": 53.263562364123565,
+          "over_1px_percent": 76.48853160759728
+        },
+        "valid_pixels": 59337
+      },
+      "pass_name": "native",
+      "sample_id": "000070_10",
+      "scene": "drive:2011_09_26_drive_0029_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 0.7056052271238529,
+          "d1_percent": 2.095775117357851,
+          "over_1px_percent": 18.118941140523876
+        },
+        "selector": {
+          "abs_px": 0.7056052271238529,
+          "d1_percent": 2.095775117357851,
+          "over_1px_percent": 18.118941140523876
+        },
+        "valid_pixels": 72002
+      },
+      "condition": "clean",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 0.7313468728157498,
+          "d1_percent": 1.8895978657060077,
+          "over_1px_percent": 20.756688785610507
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 0.7313468728157498,
+          "d1_percent": 1.8895978657060077,
+          "over_1px_percent": 20.756688785610507
+        },
+        "valid_pixels": 117697
+      },
+      "pass_name": "native",
+      "sample_id": "000128_10",
+      "scene": "drive:2011_09_26_drive_0070_sync",
+      "severity": 0
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.9180919954417226,
+          "d1_percent": 20.525818727257576,
+          "over_1px_percent": 55.32485208744201
+        },
+        "selector": {
+          "abs_px": 1.9180919954417226,
+          "d1_percent": 20.525818727257576,
+          "over_1px_percent": 55.32485208744201
+        },
+        "valid_pixels": 72002
+      },
+      "condition": "gaussian_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 2.582415061433466,
+          "d1_percent": 23.76866020374351,
+          "over_1px_percent": 55.57915664800292
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 2.582415061433466,
+          "d1_percent": 23.76866020374351,
+          "over_1px_percent": 55.57915664800292
+        },
+        "valid_pixels": 117697
+      },
+      "pass_name": "native",
+      "sample_id": "000128_10",
+      "scene": "drive:2011_09_26_drive_0070_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 1,
+        "croco": {
+          "abs_px": 4.665536660922375,
+          "d1_percent": 51.39857226188161,
+          "over_1px_percent": 74.7201466625927
+        },
+        "selector": {
+          "abs_px": 4.585493765265799,
+          "d1_percent": 47.922279936668424,
+          "over_1px_percent": 78.44782089386406
+        },
+        "valid_pixels": 72002
+      },
+      "condition": "impulse_noise",
+      "full": {
+        "action": 1,
+        "croco": {
+          "abs_px": 8.097933224718448,
+          "d1_percent": 57.23000586251137,
+          "over_1px_percent": 77.04444463325318
+        },
+        "crop_votes": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "selector": {
+          "abs_px": 6.073971301105276,
+          "d1_percent": 53.071870990764424,
+          "over_1px_percent": 78.45059772126733
+        },
+        "valid_pixels": 117697
+      },
+      "pass_name": "native",
+      "sample_id": "000128_10",
+      "scene": "drive:2011_09_26_drive_0070_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.4333016582901041,
+          "d1_percent": 11.277464514874588,
+          "over_1px_percent": 48.338935029582515
+        },
+        "selector": {
+          "abs_px": 1.4333016582901041,
+          "d1_percent": 11.277464514874588,
+          "over_1px_percent": 48.338935029582515
+        },
+        "valid_pixels": 72002
+      },
+      "condition": "gaussian_blur",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.018664830806451,
+          "d1_percent": 3.924484056518008,
+          "over_1px_percent": 35.962683840709616
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.018664830806451,
+          "d1_percent": 3.924484056518008,
+          "over_1px_percent": 35.962683840709616
+        },
+        "valid_pixels": 117697
+      },
+      "pass_name": "native",
+      "sample_id": "000128_10",
+      "scene": "drive:2011_09_26_drive_0070_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 18.75255906350017,
+          "d1_percent": 78.72559095580678,
+          "over_1px_percent": 87.61006638704481
+        },
+        "selector": {
+          "abs_px": 18.75255906350017,
+          "d1_percent": 78.72559095580678,
+          "over_1px_percent": 87.61006638704481
+        },
+        "valid_pixels": 72002
+      },
+      "condition": "jpeg_compression",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 20.182856693018138,
+          "d1_percent": 78.45824447522027,
+          "over_1px_percent": 87.46781991044801
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 20.182856693018138,
+          "d1_percent": 78.45824447522027,
+          "over_1px_percent": 87.46781991044801
+        },
+        "valid_pixels": 117697
+      },
+      "pass_name": "native",
+      "sample_id": "000128_10",
+      "scene": "drive:2011_09_26_drive_0070_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.0792356144554796,
+          "d1_percent": 3.646656559465824,
+          "over_1px_percent": 26.053998258120703
+        },
+        "selector": {
+          "abs_px": 1.0792356144554796,
+          "d1_percent": 3.646656559465824,
+          "over_1px_percent": 26.053998258120703
+        },
+        "valid_pixels": 62002
+      },
+      "condition": "clean",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 1.7024266399750747,
+          "d1_percent": 7.039181603799697,
+          "over_1px_percent": 24.65484981676871
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 1.7024266399750747,
+          "d1_percent": 7.039181603799697,
+          "over_1px_percent": 24.65484981676871
+        },
+        "valid_pixels": 90323
+      },
+      "pass_name": "native",
+      "sample_id": "000168_10",
+      "scene": "drive:2011_09_29_drive_0071_sync",
+      "severity": 0
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 3.7678567946816615,
+          "d1_percent": 18.38650366117222,
+          "over_1px_percent": 50.709654527273315
+        },
+        "selector": {
+          "abs_px": 3.7678567946816615,
+          "d1_percent": 18.38650366117222,
+          "over_1px_percent": 50.709654527273315
+        },
+        "valid_pixels": 62002
+      },
+      "condition": "gaussian_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 4.472553013884833,
+          "d1_percent": 23.517819381552872,
+          "over_1px_percent": 53.99842786444206
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 4.472553013884833,
+          "d1_percent": 23.517819381552872,
+          "over_1px_percent": 53.99842786444206
+        },
+        "valid_pixels": 90323
+      },
+      "pass_name": "native",
+      "sample_id": "000168_10",
+      "scene": "drive:2011_09_29_drive_0071_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 7.5287749065856335,
+          "d1_percent": 46.31624786297216,
+          "over_1px_percent": 73.3766652688623
+        },
+        "selector": {
+          "abs_px": 7.5287749065856335,
+          "d1_percent": 46.31624786297216,
+          "over_1px_percent": 73.3766652688623
+        },
+        "valid_pixels": 62002
+      },
+      "condition": "impulse_noise",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 12.491726591321441,
+          "d1_percent": 54.456782879222345,
+          "over_1px_percent": 74.94547346744461
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 12.491726591321441,
+          "d1_percent": 54.456782879222345,
+          "over_1px_percent": 74.94547346744461
+        },
+        "valid_pixels": 90323
+      },
+      "pass_name": "native",
+      "sample_id": "000168_10",
+      "scene": "drive:2011_09_29_drive_0071_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 11.35900636574608,
+          "d1_percent": 38.11167381697365,
+          "over_1px_percent": 68.31553820844489
+        },
+        "selector": {
+          "abs_px": 11.35900636574608,
+          "d1_percent": 38.11167381697365,
+          "over_1px_percent": 68.31553820844489
+        },
+        "valid_pixels": 62002
+      },
+      "condition": "gaussian_blur",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 14.471872158416499,
+          "d1_percent": 39.285674745081536,
+          "over_1px_percent": 60.796253445966144
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 14.471872158416499,
+          "d1_percent": 39.285674745081536,
+          "over_1px_percent": 60.796253445966144
+        },
+        "valid_pixels": 90323
+      },
+      "pass_name": "native",
+      "sample_id": "000168_10",
+      "scene": "drive:2011_09_29_drive_0071_sync",
+      "severity": 2
+    },
+    {
+      "center": {
+        "action": 0,
+        "croco": {
+          "abs_px": 22.272898215908434,
+          "d1_percent": 70.49288732621528,
+          "over_1px_percent": 88.50520950937066
+        },
+        "selector": {
+          "abs_px": 22.272898215908434,
+          "d1_percent": 70.49288732621528,
+          "over_1px_percent": 88.50520950937066
+        },
+        "valid_pixels": 62002
+      },
+      "condition": "jpeg_compression",
+      "full": {
+        "action": 0,
+        "croco": {
+          "abs_px": 22.759572986558343,
+          "d1_percent": 70.16374566832368,
+          "over_1px_percent": 84.71264240558884
+        },
+        "crop_votes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector": {
+          "abs_px": 22.759572986558343,
+          "d1_percent": 70.16374566832368,
+          "over_1px_percent": 84.71264240558884
+        },
+        "valid_pixels": 90323
+      },
+      "pass_name": "native",
+      "sample_id": "000168_10",
+      "scene": "drive:2011_09_29_drive_0071_sync",
+      "severity": 2
+    }
+  ],
+  "sampling": "lower middle cached test frame by ID per group; matched Sintel passes",
+  "selected_ids": [
+    "000019_10",
+    "000038_10",
+    "000044_10",
+    "000070_10",
+    "000128_10",
+    "000168_10"
+  ],
+  "subsets": {
+    "corrupted": {
+      "center": {
+        "changed": 1,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 5.648787283819153,
+            "reduction": 0.0044297107346595865,
+            "selector": 5.644357573084493
+          },
+          "d1_percent": {
+            "croco": 29.078263302394078,
+            "reduction": 0.1923839624178747,
+            "selector": 28.885879339976203
+          },
+          "over_1px_percent": {
+            "croco": 58.98217124094189,
+            "reduction": -0.2062958670114199,
+            "selector": 59.18846710795331
+          }
+        },
+        "rows": 24,
+        "valid_pixels": 1301044
+      },
+      "full": {
+        "changed": 1,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 6.446387400450885,
+            "reduction": 0.11715669854438282,
+            "selector": 6.329230701906503
+          },
+          "d1_percent": {
+            "croco": 30.228259928706887,
+            "reduction": 0.24069294387044238,
+            "selector": 29.987566984836445
+          },
+          "over_1px_percent": {
+            "croco": 59.304842974166085,
+            "reduction": -0.08139493708736723,
+            "selector": 59.38623791125345
+          }
+        },
+        "rows": 24,
+        "valid_pixels": 2033296
+      }
+    },
+    "gaussian_blur": {
+      "center": {
+        "changed": 0,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 3.255793282085072,
+            "reduction": 0.0,
+            "selector": 3.255793282085072
+          },
+          "d1_percent": {
+            "croco": 13.215233304945874,
+            "reduction": 0.0,
+            "selector": 13.215233304945874
+          },
+          "over_1px_percent": {
+            "croco": 46.70464642241154,
+            "reduction": 0.0,
+            "selector": 46.70464642241154
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 325261
+      },
+      "full": {
+        "changed": 0,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 3.7476259549448487,
+            "reduction": 0.0,
+            "selector": 3.7476259549448487
+          },
+          "d1_percent": {
+            "croco": 12.483966918736868,
+            "reduction": 0.0,
+            "selector": 12.483966918736868
+          },
+          "over_1px_percent": {
+            "croco": 43.88047780549413,
+            "reduction": 0.0,
+            "selector": 43.88047780549413
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 508324
+      }
+    },
+    "gaussian_noise": {
+      "center": {
+        "changed": 0,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 2.3982814587091132,
+            "reduction": 0.0,
+            "selector": 2.3982814587091132
+          },
+          "d1_percent": {
+            "croco": 14.446552153501342,
+            "reduction": 0.0,
+            "selector": 14.446552153501342
+          },
+          "over_1px_percent": {
+            "croco": 46.18752325055878,
+            "reduction": 0.0,
+            "selector": 46.18752325055878
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 325261
+      },
+      "full": {
+        "changed": 0,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 3.0617110473042772,
+            "reduction": 0.0,
+            "selector": 3.0617110473042772
+          },
+          "d1_percent": {
+            "croco": 18.109316105476037,
+            "reduction": 0.0,
+            "selector": 18.109316105476037
+          },
+          "over_1px_percent": {
+            "croco": 50.721587019302646,
+            "reduction": 0.0,
+            "selector": 50.721587019302646
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 508324
+      }
+    },
+    "impulse_noise": {
+      "center": {
+        "changed": 1,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 3.7361470215204737,
+            "reduction": 0.017718842938639234,
+            "selector": 3.7184281785818345
+          },
+          "d1_percent": {
+            "croco": 30.68766313821823,
+            "reduction": 0.7695358496714952,
+            "selector": 29.918127288546735
+          },
+          "over_1px_percent": {
+            "croco": 62.202046971509034,
+            "reduction": -0.8251834680456653,
+            "selector": 63.0272304395547
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 325261
+      },
+      "full": {
+        "changed": 1,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 5.672750162439492,
+            "reduction": 0.4686267941775313,
+            "selector": 5.2041233682619605
+          },
+          "d1_percent": {
+            "croco": 36.563491001802,
+            "reduction": 0.9627717754817766,
+            "selector": 35.60071922632022
+          },
+          "over_1px_percent": {
+            "croco": 65.74035457700207,
+            "reduction": -0.3255797483494831,
+            "selector": 66.06593432535155
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 508324
+      }
+    },
+    "jpeg_compression": {
+      "center": {
+        "changed": 0,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 13.20492737296195,
+            "reduction": 0.0,
+            "selector": 13.20492737296195
+          },
+          "d1_percent": {
+            "croco": 57.96360461291086,
+            "reduction": 0.0,
+            "selector": 57.96360461291086
+          },
+          "over_1px_percent": {
+            "croco": 80.8344683192882,
+            "reduction": 0.0,
+            "selector": 80.8344683192882
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 325261
+      },
+      "full": {
+        "changed": 0,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 13.303462437114922,
+            "reduction": 0.0,
+            "selector": 13.303462437114922
+          },
+          "d1_percent": {
+            "croco": 53.75626568881265,
+            "reduction": 0.0,
+            "selector": 53.75626568881265
+          },
+          "over_1px_percent": {
+            "croco": 76.87695249486548,
+            "reduction": 0.0,
+            "selector": 76.87695249486548
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 508324
+      }
+    },
+    "native": {
+      "center": {
+        "changed": 0,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 0.9870610869483256,
+            "reduction": 0.0,
+            "selector": 0.9870610869483256
+          },
+          "d1_percent": {
+            "croco": 3.4741330808181736,
+            "reduction": 0.0,
+            "selector": 3.4741330808181736
+          },
+          "over_1px_percent": {
+            "croco": 24.2589797116777,
+            "reduction": 0.0,
+            "selector": 24.2589797116777
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 325261
+      },
+      "full": {
+        "changed": 0,
+        "harmed_abs": 0,
+        "metrics": {
+          "abs_px": {
+            "croco": 1.2569039942374753,
+            "reduction": 0.0,
+            "selector": 1.2569039942374753
+          },
+          "d1_percent": {
+            "croco": 4.927172433329924,
+            "reduction": 0.0,
+            "selector": 4.927172433329924
+          },
+          "over_1px_percent": {
+            "croco": 27.70870547131357,
+            "reduction": 0.0,
+            "selector": 27.70870547131357
+          }
+        },
+        "rows": 6,
+        "valid_pixels": 508324
+      }
+    }
+  },
+  "tiling": {
+    "confidence": "conf_expsigmoid_15_3",
+    "crop": [
+      352,
+      704
+    ],
+    "overlap": 0.9,
+    "reference": "left"
+  }
+}

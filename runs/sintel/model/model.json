@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "method_id": "stablebridge-sintel",
+  "dataset": "sintel",
+  "status": "frozen_development_bundle",
+  "training_rows": 520,
+  "training_groups": 13,
+  "depths": [
+    1,
+    8
+  ],
+  "seeds": [
+    17,
+    43,
+    89
+  ],
+  "feature_dim": 227,
+  "width": 128,
+  "epochs": 80,
+  "heads": [
+    {
+      "depth": 1,
+      "seed": 17,
+      "actual_seed": 100020,
+      "path": "heads/depth-1/seed-17.pt",
+      "sha256": "340dbed7ea613e47cdf62caea5f33548e9a09851e2ac8a7df6a9d54020a24211",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 1,
+      "seed": 43,
+      "actual_seed": 100046,
+      "path": "heads/depth-1/seed-43.pt",
+      "sha256": "34e27cfe3a874b37b0525b385cdc0b9e207f4ca064446a78a088b9ad7297ce98",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 1,
+      "seed": 89,
+      "actual_seed": 100092,
+      "path": "heads/depth-1/seed-89.pt",
+      "sha256": "2b39cbae3ff4d17a28978526fe814de6439d387c676d2b223d8319432b51e573",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 8,
+      "seed": 17,
+      "actual_seed": 800041,
+      "path": "heads/depth-8/seed-17.pt",
+      "sha256": "05f1539821d7ab0af37a4d0ed96de3ab9dfbc0903fa280b1b70348dbfc93f9ee",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 8,
+      "seed": 43,
+      "actual_seed": 800067,
+      "path": "heads/depth-8/seed-43.pt",
+      "sha256": "6649dcfbae4be6f23e9eafacffd0a549e077cbfcc060736427d656e37f2d8ae5",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 8,
+      "seed": 89,
+      "actual_seed": 800113,
+      "path": "heads/depth-8/seed-89.pt",
+      "sha256": "570e7fffa8cb45bb84ec0f7d1f94221459c30c6f477b377dadcf66c3c30d7590",
+      "trainable_parameters": 134942
+    }
+  ],
+  "evidence": {
+    "path": "fixed-evidence.pt",
+    "sha256": "9cbdd9d9c6686afdac5017b11493bb8ec2bc6887923182cdb0e20c069f3cdd42"
+  },
+  "policy": {
+    "actions": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "identity_fallback": true,
+    "selection": "q10",
+    "score": "benefit_minus_harm",
+    "threshold": 0.6027279496192932,
+    "threshold_source": "disjoint calibration groups"
+  },
+  "checkpoint_sha256": "123273a722a58134c6816efe5122c427815c92f82896be4d484e6d21b52da575"
+}

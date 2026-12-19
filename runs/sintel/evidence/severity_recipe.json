@@ -1,0 +1,39 @@
+{
+  "bundles_sha256": {
+    "spring": "7d57945c2c352ae51856a9a9740b2197c5e71204f101e5d0b19a23cd669fe21a",
+    "target": "ff7d6974f0976341bdb49f5b2cc5470e5601337cd8a3126e272ca485e7a0eb33",
+    "transfer": "c98767c6f912f04aea11ba7b739ed2646109a964b9e5491d669aac38617a816a"
+  },
+  "conditions": [
+    "gaussian_noise",
+    "impulse_noise",
+    "gaussian_blur",
+    "jpeg_compression"
+  ],
+  "dataset": "sintel",
+  "input_signature": "890694ada15407ed7761d1e352cc31fd89c409a632eeeae0a5af782198ea9ee4",
+  "levels": [
+    1,
+    3
+  ],
+  "pairs": 40,
+  "source_sha256": {
+    "backbone.py": "a8a11ad8cb872b4f90468cdbd89506b956156fbdcdd0f6c259d9e8f5261e4254",
+    "corruptions.py": "a55fa52a817d0ca07c966e919608f69f702b47354c6f4ef9b29633ebfcb42eb6",
+    "data.py": "b86479937850fcabb1c0b222df9632d6f4b516c4fc7be21cbc4c334f335c87fa",
+    "evaluate_stereo_severity.py": "2dce5fefe9984dd2cfe1a5c89de7f34cfa91d2d93a334cab4da71023a56a2fad",
+    "model.py": "d26e831a6c43df11d1571328d71b553714df6455fc4fe0b3a40328cc7d232ee2",
+    "prepare_stereo.py": "37c23082f0775c36bfcb709a62066a8f76f07a169d4d862426bbea338b1ab75d",
+    "router.py": "0a5a45fde1d6589e5c17fe80806849fb68bd2784af05c9889ae7539020811532",
+    "stereo_datasets.py": "83a54699d4d12e9df258a1a5d8720426fd82f4f4359f383c14ce597168fc408d",
+    "treatments.py": "a03a4d41fd5c9e7a92c6309a8f1828746154c5d0d3786fbb7a4cb0379811ca86"
+  },
+  "test_predictions_sha256": "c8842beb4f566f86bdff8a242fb841bc6291fe345f6c294395479936ffa66b03",
+  "versions": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "pillow": "13.0.0",
+    "torch": "2.9.1+cu128"
+  }
+}

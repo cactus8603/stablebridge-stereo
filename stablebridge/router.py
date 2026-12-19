@@ -105,6 +105,43 @@ def aggregate_tile_actions(tile_actions: Iterable[int]) -> int:
     return non_identity if counts[non_identity] > len(values) // 2 else 0
 
 
+@torch.inference_mode()
+def tile_features(backbone, evidence, candidates, locations, crop, device):
+    """Extract the same two frozen feature tensors for training and routing."""
+    crop_h, crop_w = crop
+    normalized: list[torch.Tensor] = []
+    for y, x in locations:
+        for candidate_left, candidate_right in candidates:
+            normalized.extend(
+                (
+                    normalize_uint8_rgb(
+                        candidate_left[y : y + crop_h, x : x + crop_w]
+                    ),
+                    normalize_uint8_rgb(
+                        candidate_right[y : y + crop_h, x : x + crop_w]
+                    ),
+                )
+            )
+    images = torch.cat(normalized).to(device, non_blocking=True)
+    with torch.autocast(
+        device_type=device.type,
+        dtype=torch.bfloat16 if device.type == "cuda" else None,
+        enabled=device.type == "cuda",
+    ):
+        current, positions = encode_frozen_prefix(backbone, images, depth=1)
+    batch = len(locations)
+    feature1 = evidence(current.reshape(batch, 3, 2, 968, 1024))
+    for depth in range(2, 9):
+        with torch.autocast(
+            device_type=device.type,
+            dtype=torch.bfloat16 if device.type == "cuda" else None,
+            enabled=device.type == "cuda",
+        ):
+            current = backbone.enc_blocks[depth - 1](current, positions)
+    feature8 = evidence(current.reshape(batch, 3, 2, 968, 1024))
+    return feature1, feature8
+
+
 class StableBridgeRouter:
     """Load and execute the frozen three-seed, dual-depth final controller."""
 
@@ -192,47 +229,29 @@ class StableBridgeRouter:
         candidates: tuple[tuple[np.ndarray, np.ndarray], ...],
         locations: tuple[tuple[int, int], ...],
     ) -> tuple[np.ndarray, np.ndarray]:
-        crop_h, crop_w = self.crop
-        normalized: list[torch.Tensor] = []
-        for y, x in locations:
-            for candidate_left, candidate_right in candidates:
-                normalized.extend(
-                    (
-                        normalize_uint8_rgb(
-                            candidate_left[y : y + crop_h, x : x + crop_w]
-                        ),
-                        normalize_uint8_rgb(
-                            candidate_right[y : y + crop_h, x : x + crop_w]
-                        ),
-                    )
-                )
-        images = torch.cat(normalized).to(self.device, non_blocking=True)
-        with torch.autocast(
-            device_type=self.device.type,
-            dtype=torch.bfloat16 if self.device.type == "cuda" else None,
-            enabled=self.device.type == "cuda",
-        ):
-            current, positions = encode_frozen_prefix(self.backbone, images, depth=1)
-        batch = len(locations)
-        feature1 = self.evidence(current.reshape(batch, 3, 2, 968, 1024))
+        feature1, feature8 = tile_features(
+            self.backbone, self.evidence, candidates, locations, self.crop, self.device
+        )
         output1 = self._ensemble(1, feature1)
-        for depth in range(2, 9):
-            with torch.autocast(
-                device_type=self.device.type,
-                dtype=torch.bfloat16 if self.device.type == "cuda" else None,
-                enabled=self.device.type == "cuda",
-            ):
-                current = self.backbone.enc_blocks[depth - 1](current, positions)
-        feature8 = self.evidence(current.reshape(batch, 3, 2, 968, 1024))
         output8 = self._ensemble(8, feature8)
         return output1.float().cpu().numpy(), output8.float().cpu().numpy()
 
     def route(self, left: np.ndarray, right: np.ndarray) -> RouteResult:
-        candidates = core3_candidates_uint8(left, right)
         height, width = left.shape[:2]
         locations = representative_tiles(
             height, width, crop=self.crop, overlap=self.overlap
         )
+        return self.route_locations(left, right, locations)
+
+    def route_locations(
+        self, left: np.ndarray, right: np.ndarray, locations: tuple[tuple[int, int], ...]
+    ) -> RouteResult:
+        """Vote using the supplied native-resolution crop locations."""
+        candidates = core3_candidates_uint8(left, right)
+        h, w = left.shape[:2]
+        ch, cw = self.crop
+        if not locations or any(not (0 <= y <= h - ch and 0 <= x <= w - cw) for y, x in locations):
+            raise ValueError("Routing locations must specify valid full-size crops")
         depth1_rows: list[np.ndarray] = []
         depth8_rows: list[np.ndarray] = []
         for start in range(0, len(locations), self.tile_batch_size):

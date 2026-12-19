@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "method_id": "stablebridge-sintel",
+  "dataset": "sintel",
+  "status": "frozen_development_bundle",
+  "training_rows": 520,
+  "training_groups": 13,
+  "depths": [
+    1,
+    8
+  ],
+  "seeds": [
+    17,
+    43,
+    89
+  ],
+  "training_recipe": {
+    "initialization": "Spring release",
+    "manifest_sha256": "7d57945c2c352ae51856a9a9740b2197c5e71204f101e5d0b19a23cd669fe21a",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.001,
+    "scheduler": "CosineAnnealingLR",
+    "epochs": 20,
+    "batch_size": 512,
+    "gradient_clip_norm": 5.0,
+    "fit_subset": "train groups only",
+    "threshold_subset": "calibration groups only",
+    "split_seed": 17
+  },
+  "feature_dim": 227,
+  "width": 128,
+  "epochs": 20,
+  "heads": [
+    {
+      "depth": 1,
+      "seed": 17,
+      "actual_seed": 100020,
+      "path": "heads/depth-1/seed-17.pt",
+      "sha256": "e8dea15f9be8c04872b3445cd36b445100570d763a9a66aa1f04c9077b446ef5",
+      "trainable_parameters": 134942,
+      "initialization_sha256": "6b8bf370e82d43e70bb409f048813b1d138a144ffea09088b191eca65fc7ed68"
+    },
+    {
+      "depth": 1,
+      "seed": 43,
+      "actual_seed": 100046,
+      "path": "heads/depth-1/seed-43.pt",
+      "sha256": "81c83992a98854d8172a4851b939f94f36d93e929196c511d8bbffb56c6d7455",
+      "trainable_parameters": 134942,
+      "initialization_sha256": "c27d54c98761b99d4c06593c2482d1b07d8ed03877cae2dbc672b92674916b60"
+    },
+    {
+      "depth": 1,
+      "seed": 89,
+      "actual_seed": 100092,
+      "path": "heads/depth-1/seed-89.pt",
+      "sha256": "e3f4f2c000c2ebc9dbf6246dcb81450ef32131529697528579461d5636fae8ea",
+      "trainable_parameters": 134942,
+      "initialization_sha256": "ccefa631fbeb6e57205e1e48aaf923d75fbbfd3a931ccec3b489bec988dcec04"
+    },
+    {
+      "depth": 8,
+      "seed": 17,
+      "actual_seed": 800041,
+      "path": "heads/depth-8/seed-17.pt",
+      "sha256": "2f16adcae0ebd133fc0ad7d62dc4a33e2a541e5414dfab4eedfbd488524760d6",
+      "trainable_parameters": 134942,
+      "initialization_sha256": "a6cf800678c0099c0ad30688469231dc407abc7bc3fde50300c6dbda3fc1954b"
+    },
+    {
+      "depth": 8,
+      "seed": 43,
+      "actual_seed": 800067,
+      "path": "heads/depth-8/seed-43.pt",
+      "sha256": "4901a7dda38b5f31c98b63fe8e8563e96067b40dda30a7db6cbe109187202855",
+      "trainable_parameters": 134942,
+      "initialization_sha256": "61f5085fbe05118bc61dff1977ec8c6de8826feaa743d57501274ea2ec7d814d"
+    },
+    {
+      "depth": 8,
+      "seed": 89,
+      "actual_seed": 800113,
+      "path": "heads/depth-8/seed-89.pt",
+      "sha256": "91fd96b3cd86b741948a0b9c26843db7e52df319f51dda7afacf1012d15d5df4",
+      "trainable_parameters": 134942,
+      "initialization_sha256": "00b846e31dee5cf131a8a58199cd4365cef2c29c6217b9c85bd1f3215f895ad4"
+    }
+  ],
+  "evidence": {
+    "path": "fixed-evidence.pt",
+    "sha256": "9cbdd9d9c6686afdac5017b11493bb8ec2bc6887923182cdb0e20c069f3cdd42"
+  },
+  "policy": {
+    "actions": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "identity_fallback": true,
+    "selection": "q10",
+    "score": "benefit_minus_harm",
+    "threshold": 0.7536302804946899,
+    "threshold_source": "disjoint calibration groups"
+  },
+  "checkpoint_sha256": "123273a722a58134c6816efe5122c427815c92f82896be4d484e6d21b52da575"
+}

@@ -1,0 +1,301 @@
+{
+  "mask_definition": "Native source valid pixel with >2px GT disparity difference to at least one valid 4-connected adjacent source pixel; compute before cropping, no dilation. Interior denotes the valid complement, including pixels without any mapped valid neighbor; it is not an object-interior annotation. KITTI disp_occ_0 nonzero; Sintel excludes occlusion and outofframe.",
+  "policies": "raw frozen CroCo and actual heldout trained target action; same native center crop and deterministic corruptions as release",
+  "verification": "Each row/action overall Abs, >1px, D1 cross-checked against release feature archive rtol2e-6 atol2e-5",
+  "subsets": {
+    "native": {
+      "raw": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.0433860703500648,
+          "over_1px_percent": 25.186827934990752,
+          "d1_percent": 4.595819898852682
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.0433860703500648,
+          "over_1px_percent": 25.186827934990752,
+          "d1_percent": 4.595819898852682
+        }
+      },
+      "selected": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.0433860703500648,
+          "over_1px_percent": 25.186827934990752,
+          "d1_percent": 4.595819898852682
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.0433860703500648,
+          "over_1px_percent": 25.186827934990752,
+          "d1_percent": 4.595819898852682
+        }
+      }
+    },
+    "corrupted": {
+      "raw": {
+        "overall": {
+          "valid_pixels": 4887920,
+          "abs_px": 4.298716537604964,
+          "over_1px_percent": 55.29914564886496,
+          "d1_percent": 25.248449238121736
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 4887920,
+          "abs_px": 4.298716537604964,
+          "over_1px_percent": 55.29914564886496,
+          "d1_percent": 25.248449238121736
+        }
+      },
+      "selected": {
+        "overall": {
+          "valid_pixels": 4887920,
+          "abs_px": 4.283185238531993,
+          "over_1px_percent": 55.137584084845905,
+          "d1_percent": 24.954520532250935
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 4887920,
+          "abs_px": 4.283185238531993,
+          "over_1px_percent": 55.137584084845905,
+          "d1_percent": 24.954520532250935
+        }
+      }
+    },
+    "clean": {
+      "raw": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.0433860703500648,
+          "over_1px_percent": 25.186827934990752,
+          "d1_percent": 4.595819898852682
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.0433860703500648,
+          "over_1px_percent": 25.186827934990752,
+          "d1_percent": 4.595819898852682
+        }
+      },
+      "selected": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.0433860703500648,
+          "over_1px_percent": 25.186827934990752,
+          "d1_percent": 4.595819898852682
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.0433860703500648,
+          "over_1px_percent": 25.186827934990752,
+          "d1_percent": 4.595819898852682
+        }
+      }
+    },
+    "gaussian_blur": {
+      "raw": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 2.077848507801006,
+          "over_1px_percent": 41.33013633611025,
+          "d1_percent": 9.909245650501646
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 2.077848507801006,
+          "over_1px_percent": 41.33013633611025,
+          "d1_percent": 9.909245650501646
+        }
+      },
+      "selected": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 2.077848507801006,
+          "over_1px_percent": 41.33013633611025,
+          "d1_percent": 9.909245650501646
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 2.077848507801006,
+          "over_1px_percent": 41.33013633611025,
+          "d1_percent": 9.909245650501646
+        }
+      }
+    },
+    "gaussian_noise": {
+      "raw": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.8369424750918883,
+          "over_1px_percent": 45.012029656786524,
+          "d1_percent": 13.265847231542251
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.8369424750918883,
+          "over_1px_percent": 45.012029656786524,
+          "d1_percent": 13.265847231542251
+        }
+      },
+      "selected": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.8369424750918883,
+          "over_1px_percent": 45.012029656786524,
+          "d1_percent": 13.265847231542251
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 1.8369424750918883,
+          "over_1px_percent": 45.012029656786524,
+          "d1_percent": 13.265847231542251
+        }
+      }
+    },
+    "impulse_noise": {
+      "raw": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 2.7403076977789813,
+          "over_1px_percent": 59.70924237712565,
+          "d1_percent": 26.516964271101
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 2.7403076977789813,
+          "over_1px_percent": 59.70924237712565,
+          "d1_percent": 26.516964271101
+        }
+      },
+      "selected": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 2.6781825014870946,
+          "over_1px_percent": 59.062996121049444,
+          "d1_percent": 25.341249447617802
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 2.6781825014870946,
+          "over_1px_percent": 59.062996121049444,
+          "d1_percent": 25.341249447617802
+        }
+      }
+    },
+    "jpeg_compression": {
+      "raw": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 10.53976746974798,
+          "over_1px_percent": 75.1451742254374,
+          "d1_percent": 51.30173979934205
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 10.53976746974798,
+          "over_1px_percent": 75.1451742254374,
+          "d1_percent": 51.30173979934205
+        }
+      },
+      "selected": {
+        "overall": {
+          "valid_pixels": 1221980,
+          "abs_px": 10.53976746974798,
+          "over_1px_percent": 75.1451742254374,
+          "d1_percent": 51.30173979934205
+        },
+        "gt_jump": {
+          "valid_pixels": 0,
+          "abs_px": null,
+          "over_1px_percent": null,
+          "d1_percent": null
+        },
+        "interior": {
+          "valid_pixels": 1221980,
+          "abs_px": 10.53976746974798,
+          "over_1px_percent": 75.1451742254374,
+          "d1_percent": 51.30173979934205
+        }
+      }
+    }
+  }
+}

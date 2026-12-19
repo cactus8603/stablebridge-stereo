@@ -53,6 +53,20 @@
     "run_record": "stereo-track/revision/results/official-croco-baseline-smoke/run.json",
     "prediction_policy": "released_croco_identity",
     "inference_performed_for_this_page": false,
-    "suggested_caption": "Saved frozen-CroCo identity-path example on clean Spring test scene 0003, frame 0001. Left/right input and left-referenced predicted disparity share the full frame. Source prediction: 1920 \u00d7 1080; display: 1280 \u00d7 720. Disparity colors span 9\u201322 px, with no source values clipped. This sample is not a new selector evaluation."
+    "suggested_caption": "Saved frozen-CroCo identity-path example on clean Spring test scene 0003, frame 0001. Left/right input and left-referenced predicted disparity share the full frame. Source prediction: 1920 × 1080; display: 1280 × 720. Disparity colors span 9–22 px, with no source values clipped. This sample is not a new selector evaluation."
+  },
+  "presentation_dataset_examples": {
+    "kitti_recording_vehicle": {
+      "asset": "stereo-kitti-vehicle.png",
+      "source_page": "https://www.cvlibs.net/datasets/kitti/setup.php",
+      "source_image": "https://www.cvlibs.net/datasets/kitti/images/passat_sensors_920.png"
+    },
+    "spring_motion_blur_pair": {
+      "original": "stereo-data-spring-clean.jpg",
+      "corrupted": "stereo-data-robustspring.jpg",
+      "source": "https://arxiv.org/pdf/2505.09368v1#page=4",
+      "figure": "Figure 3, first row, motion blur panel",
+      "description": "Embedded source images for the two halves of the same example, extracted as JPEG without re-encoding."
+    }
   }
 }

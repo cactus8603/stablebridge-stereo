@@ -1,0 +1,28 @@
+{
+  "mode": "center",
+  "reference": "left",
+  "units": "native image pixels (x_left minus x_right)",
+  "input_shape_hw": [
+    436,
+    1024
+  ],
+  "bounds_xyxy_half_open": [
+    160,
+    42,
+    864,
+    394
+  ],
+  "route_action": "identity",
+  "route_crop_origins_yx": [
+    [
+      42,
+      160
+    ]
+  ],
+  "route_votes": [
+    "P0"
+  ],
+  "dataset": "sintel",
+  "bundle_sha256": "ff7d6974f0976341bdb49f5b2cc5470e5601337cd8a3126e272ca485e7a0eb33",
+  "checkpoint_sha256": "123273a722a58134c6816efe5122c427815c92f82896be4d484e6d21b52da575"
+}

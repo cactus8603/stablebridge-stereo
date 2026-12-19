@@ -1,0 +1,163 @@
+{
+  "rows": 8784,
+  "scenes": 36,
+  "clean": {
+    "unchanged_abs_px": 0.6843837671266455,
+    "routed_abs_px": 0.6843837671266455,
+    "relative_reduction_percent": 0.0
+  },
+  "corrupt": {
+    "unchanged_abs_px": 2.724253637126552,
+    "routed_abs_px": 2.585895921080589,
+    "relative_reduction_percent": 5.078738417025596
+  },
+  "metrics": {
+    "corrupt_improvement_percent": 5.078738475960938,
+    "corrupt_condition_macro_improvement_percent": 4.291549133674258,
+    "oracle_gap_capture": 0.4150057390728924,
+    "corrupt_invocation_rate": 0.3087962962962963,
+    "corrupt_harmful_intervention_rate": 0.06805555555555555,
+    "clean_improvement_percent": 0.0,
+    "clean_invocation_rate": 0.0,
+    "clean_harmful_intervention_rate": 0.0,
+    "positive_corrupt_conditions": 15,
+    "minimum_family_improvement_percent": -0.018195257269605428,
+    "worst_scene_improvement_percent": 1.0217908185506699,
+    "condition_improvement_percent": {
+      "brightness": -0.007055569657929732,
+      "contrast": 0.0,
+      "defocus_blur": 0.3687435441421774,
+      "elastic_transform": 0.0,
+      "fog": 0.0,
+      "frost": 8.100147294064787,
+      "gaussian_blur": 0.14312968568937648,
+      "gaussian_noise": 13.286254217103865,
+      "glass_blur": 0.030007515438971382,
+      "impulse_noise": 22.64197938625809,
+      "jpeg_compression": 4.71819605641263,
+      "motion_blur": 0.032640891450904215,
+      "pixelate": 3.4589417138730996,
+      "rain": 5.414460090528819,
+      "saturate": -0.04962396944326016,
+      "shot_noise": 20.260587103041026,
+      "snow": 2.849514940609781,
+      "spatter": 0.3728738781528478,
+      "speckle_noise": 4.151438348511353,
+      "zoom_blur": 0.05874754730863791
+    },
+    "family_improvement_percent": {
+      "blur": 0.08505064442962224,
+      "color": -0.018195257269605428,
+      "noise": 14.210260326989815,
+      "quality": 3.1780231101955008,
+      "weather": 3.998741650751071
+    },
+    "action_counts": {
+      "0": 5972,
+      "1": 1701,
+      "2": 967,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "scene_intervals": {
+    "unit": "scene",
+    "replicates": 5000,
+    "oracle_gap_capture_95ci": [
+      0.30940842438110555,
+      0.5001492364556854
+    ],
+    "corrupt_condition_macro_improvement_percent_95ci": [
+      3.3635756253514986,
+      5.093553597587517
+    ],
+    "condition_improvement_percent_95ci": {
+      "brightness": [
+        -0.031077312631239005,
+        0.0
+      ],
+      "contrast": [
+        0.0,
+        0.0
+      ],
+      "defocus_blur": [
+        0.1198949768535153,
+        0.9337579274300394
+      ],
+      "elastic_transform": [
+        0.0,
+        0.0
+      ],
+      "fog": [
+        0.0,
+        0.0
+      ],
+      "frost": [
+        4.023725394381898,
+        14.208618981466314
+      ],
+      "gaussian_blur": [
+        0.04606838774308428,
+        0.3569280151602679
+      ],
+      "gaussian_noise": [
+        7.892851174039283,
+        16.294141454785784
+      ],
+      "glass_blur": [
+        -0.11473922335242669,
+        0.24391401001513602
+      ],
+      "impulse_noise": [
+        17.147727538957422,
+        30.480069504745593
+      ],
+      "jpeg_compression": [
+        1.7356651427530712,
+        7.490869651496977
+      ],
+      "motion_blur": [
+        -0.07262015973461683,
+        0.18551325613266959
+      ],
+      "pixelate": [
+        1.5388570955217504,
+        6.487011503852653
+      ],
+      "rain": [
+        0.5918585673213976,
+        9.685592914935444
+      ],
+      "saturate": [
+        -0.20225011329521742,
+        0.0
+      ],
+      "shot_noise": [
+        10.73063684016473,
+        24.88209212502376
+      ],
+      "snow": [
+        -0.021212942073061014,
+        7.803307854175328
+      ],
+      "spatter": [
+        -0.8521691642623479,
+        1.6108390889887287
+      ],
+      "speckle_noise": [
+        -4.663517717318804,
+        15.112510513612907
+      ],
+      "zoom_blur": [
+        -0.0019655120495360163,
+        0.1526467512150163
+      ]
+    },
+    "conditions_with_significant_regression": []
+  },
+  "pooled_relative_reduction_95ci_percent": [
+    3.6004015107621337,
+    6.567399855608933
+  ],
+  "uncertainty_scope": "Scene resampling with fitted models, decisions and thresholds fixed."
+}

@@ -134,10 +134,17 @@ def train_fold_seed(
     seed: int,
     args: argparse.Namespace,
     checkpoint_path: Path | None = None,
+    initialization: dict[str, Any] | None = None,
 ) -> tuple[np.ndarray, int]:
     seed_everything(seed)
     device = torch.device(args.device)
     model = EvidenceProbe(feature.shape[-1], args.width).to(device)
+    if initialization is not None:
+        if initialization["feature_dim"] != feature.shape[-1] or initialization["width"] != args.width:
+            raise ValueError("Initialization architecture mismatch")
+        if initialization["seed"] != seed:
+            raise ValueError("Initialization seed mismatch")
+        model.load_state_dict(initialization["model"], strict=True)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay
     )

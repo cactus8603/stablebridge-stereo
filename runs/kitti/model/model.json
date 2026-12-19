@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "method_id": "stablebridge-kitti2015",
+  "dataset": "kitti2015",
+  "status": "frozen_development_bundle",
+  "training_rows": 370,
+  "training_groups": 17,
+  "depths": [
+    1,
+    8
+  ],
+  "seeds": [
+    17,
+    43,
+    89
+  ],
+  "feature_dim": 227,
+  "width": 128,
+  "epochs": 80,
+  "heads": [
+    {
+      "depth": 1,
+      "seed": 17,
+      "actual_seed": 100020,
+      "path": "heads/depth-1/seed-17.pt",
+      "sha256": "4f804058a42ca2f14c0861ffc799ab1e89f5c861e3ab4f63f6802a1380489554",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 1,
+      "seed": 43,
+      "actual_seed": 100046,
+      "path": "heads/depth-1/seed-43.pt",
+      "sha256": "d8da15c79faad02cb7b68bd92b7f89cc2d600a26d88f60d0572658272d7263d3",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 1,
+      "seed": 89,
+      "actual_seed": 100092,
+      "path": "heads/depth-1/seed-89.pt",
+      "sha256": "8029b2d059f0f0054cf415511fd80c379def3fe44081415ab0fca1f343c537c5",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 8,
+      "seed": 17,
+      "actual_seed": 800041,
+      "path": "heads/depth-8/seed-17.pt",
+      "sha256": "dd850364383219dd89df89b8c081e104b3a627f23ba0b717fa21833e612e71ef",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 8,
+      "seed": 43,
+      "actual_seed": 800067,
+      "path": "heads/depth-8/seed-43.pt",
+      "sha256": "6f10619fe1a61418c01b140fb4768f2850c404ca3900d9eb37fb434c770114e9",
+      "trainable_parameters": 134942
+    },
+    {
+      "depth": 8,
+      "seed": 89,
+      "actual_seed": 800113,
+      "path": "heads/depth-8/seed-89.pt",
+      "sha256": "07a23460109c94d86e49e1c98d3854447932aa4641c5bf44b59d502e183ea818",
+      "trainable_parameters": 134942
+    }
+  ],
+  "evidence": {
+    "path": "fixed-evidence.pt",
+    "sha256": "9cbdd9d9c6686afdac5017b11493bb8ec2bc6887923182cdb0e20c069f3cdd42"
+  },
+  "policy": {
+    "actions": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "identity_fallback": true,
+    "selection": "q10",
+    "score": "benefit_minus_harm",
+    "threshold": 0.6934212446212769,
+    "threshold_source": "disjoint calibration groups"
+  },
+  "checkpoint_sha256": "123273a722a58134c6816efe5122c427815c92f82896be4d484e6d21b52da575"
+}

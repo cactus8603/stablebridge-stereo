@@ -1,0 +1,31 @@
+{
+  "bundle_sha256": "9b68e8b2e5be7540dee470580adab4236a57a53a901e3e13c114d690cf6b8245",
+  "dataset": "kitti2015",
+  "feature_archive_sha256": "c96aedd7f286605745f080d220ed1877c08a475df9e704c6e3c1e90d976e05b1",
+  "heldout_sha256": "547b20dd6b84b604c467e206bcab0f815582883078aae28fc0481db657699335",
+  "input_signature": "67f5f8d2004693da3cea0c88cd98377ca6f02f417c6d1f65e50e19a1f3f3dc2c",
+  "selected_ids": [
+    "000019_10",
+    "000038_10",
+    "000044_10",
+    "000070_10",
+    "000128_10",
+    "000168_10"
+  ],
+  "source": {
+    "evaluate_stereo_full.py": "7f13ba9f1d7c03f218193a50c33f159bdcf15c86c836eb13da4f2a674746585a",
+    "predict_stereo.py": "05e3a93c0abb169b3f693fd20b8553af3199ac035d87339354c70828064f4f21",
+    "prepare_stereo.py": "37c23082f0775c36bfcb709a62066a8f76f07a169d4d862426bbea338b1ab75d",
+    "stablebridge/corruptions.py": "a55fa52a817d0ca07c966e919608f69f702b47354c6f4ef9b29633ebfcb42eb6",
+    "stablebridge/router.py": "0a5a45fde1d6589e5c17fe80806849fb68bd2784af05c9889ae7539020811532",
+    "stablebridge/stereo_datasets.py": "83a54699d4d12e9df258a1a5d8720426fd82f4f4359f383c14ce597168fc408d",
+    "vendor/croco/stereoflow/engine.py": "cb25db4df15ea6db6614dbc85cedb133e49a19850bf835267594f1414c524e05"
+  },
+  "versions": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "pillow": "13.0.0",
+    "torch": "2.9.1+cu128"
+  }
+}

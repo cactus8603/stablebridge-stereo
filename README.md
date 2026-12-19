@@ -148,6 +148,85 @@ Preparation requires CUDA and can resume. Add `--data runs/training_features.npz
 to both training commands above, using new output directories and the resulting
 cross-validation predictions for final fitting.
 
+## KITTI 2015 and MPI Sintel Stereo
+
+已完成的課程實驗、兩種選擇器訓練配方與保留測試結果見 [繁體中文成果報告](docs/kitti_sintel_results_zh.md)。本次實際環境為 Python 3.12.16、PyTorch 2.9.1+cu128；資料來源、完整性檢查及本機執行產物詳見報告。
+
+此分支保留 `runs/` 中的課程實驗結果、選擇器與推論檢查紀錄。期末簡報、完整特徵檔及高解析度原圖僅保留於本機。原始資料集、完整 CroCo 權重及逐筆暫存檔需依下方步驟另外準備。
+
+The course project fits an independent selector and threshold for each dataset.
+Both use the same frozen Spring-fine-tuned CroCo, the released fixed evidence
+module, and the three original input treatments. Training targets and reported
+metrics use left-reference disparity on a native-resolution 352 × 704 center crop.
+
+Use the environment and weight archive above. Point the commands to the extracted
+labeled [KITTI 2015 Stereo](https://www.cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=stereo)
+and [MPI Sintel Stereo](https://sintel.is.tue.mpg.de/stereo) training sets.
+KITTI needs `image_2`, `image_3` and `disp_occ_0`. Sintel needs the stereo
+archive with both cameras, both rendering passes, disparities, occlusions and
+out-of-frame masks. The temporal optical-flow archive lacks required stereo inputs.
+
+```bash
+python prepare_stereo.py --dataset kitti2015 --root /data/KITTI2015 \
+  --kitti-mapping /data/KITTI2015/devkit/mapping/train_mapping.txt \
+  --output runs/kitti/features.npz
+python adapt_stereo.py --dataset kitti2015 --data runs/kitti/features.npz \
+  --spring-bundle weights/model.json --output runs/kitti/model
+
+python prepare_stereo.py --dataset sintel --root /data/MPI-Sintel-stereo \
+  --output runs/sintel/features.npz
+python adapt_stereo.py --dataset sintel --data runs/sintel/features.npz \
+  --spring-bundle weights/model.json --output runs/sintel/model
+```
+
+Preparation uses the unmodified pair and four deterministic photometric
+corruptions at severity 2 (Gaussian noise, impulse noise, Gaussian blur, JPEG).
+The treated pairs are evaluated by CroCo to obtain the supervision. Sintel uses
+four uniformly spaced frames per sequence and rendering pass. Use
+`--sintel-frames 0` for all frames, or `--severities 1 2 3` to evaluate all
+three severity levels. Repeating the same preparation command resumes completed
+pairs. Each configuration needs its own output path.
+
+The split assigns roughly 60/20/20% of groups to head fitting, threshold
+calibration, and final testing. KITTI uses the raw drive mapping when provided
+or discovered, and excludes entries with unknown drives in that mode. Without
+the mapping, the script splits by benchmark pair and records that drives can
+overlap. Sintel groups by named sequence and keeps both rendering passes
+together. Clean in the metrics means *no added corruption*, including when the
+Sintel rendering pass is named `final`.
+
+Each model directory contains the trained heads, `model.json`, the group split
+and metrics in `evaluation.json`, and the held-out decisions. The report
+compares unchanged CroCo, the Spring selector (when supplied), and the
+dataset-specific selector on identical test crops. For KITTI, use pixel-weighted
+D1 on nonzero labels. For Sintel, use pixel-weighted absolute disparity error
+and >1 px rate on visible, in-frame labels, broken down by rendering pass.
+The report also includes clean error, intervention counts and the proportion of
+changed crops harmed. All scores here are local crop evaluations. The KITTI
+benchmark directs student projects to use a split of its labeled training set.
+
+To export the reserved pairs with relative paths to both images, their disparity
+and visibility masks, run the commands below with the same roots and split seed.
+The Sintel manifest includes every frame in the held-out sequences. The scored
+center-crop experiment uses the frame sample selected during preparation.
+
+```bash
+python stereo_holdout.py --dataset kitti2015 --root /data/KITTI2015 \
+  --kitti-mapping /data/KITTI2015/devkit/mapping/train_mapping.txt --output runs/kitti/test_pairs.csv
+python stereo_holdout.py --dataset sintel --root /data/MPI-Sintel-stereo --output runs/sintel/test_pairs.csv
+```
+
+Run the trained model on a rectified RGB image pair with the same pixel dimensions.
+
+```bash
+python predict_stereo.py --bundle runs/kitti/model/model.json \
+  --left left.png --right right.png --output runs/kitti/example
+```
+
+The default output is a left-reference center-crop disparity array in native
+pixels with coordinates in `metadata.json`. Use `--mode full` for the separate
+full-image voting and tiling protocol.
+
 ## Submission
 
 Generate all clean and corrupted predictions, then pack them with the included
